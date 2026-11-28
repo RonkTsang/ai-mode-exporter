@@ -1,4 +1,5 @@
 {
+  "extensionDescription": "在 Gemini 或 ChatGPT 中繼續 Google 搜尋 AI 模式對話，匯出為 Markdown 或 PDF，或從工具列直接向 AI 模式提問。",
   "common": {
     "cancel": "取消"
   },
