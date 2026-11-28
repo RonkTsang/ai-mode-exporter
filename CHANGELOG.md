@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/RonkTsang/ai-mode-exporter/compare/v1.0.0...v1.0.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **manifest:** localize and clarify extension description ([dd13156](https://github.com/RonkTsang/ai-mode-exporter/commit/dd13156b560bfa3bfec2ef9c9ce46fa2ad3799e5))
+
 # 1.0.0 (2026-11-28)
 
 
