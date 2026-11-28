@@ -2,7 +2,7 @@
   "name": "ai-mode-exporter",
   "description": "Continue Google Search AI Mode chats in Gemini or ChatGPT, export as Markdown or PDF, or ask AI Mode from the toolbar.",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "RonkTsang",
   "type": "module",
   "scripts": {

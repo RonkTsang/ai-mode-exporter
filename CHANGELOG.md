@@ -1,3 +1,10 @@
+## [1.0.2](https://github.com/RonkTsang/ai-mode-exporter/compare/v1.0.1...v1.0.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* **build:** normalize zero DOS timestamps in extension zips ([d4c2ef7](https://github.com/RonkTsang/ai-mode-exporter/commit/d4c2ef7eec6f0db9457ca3d1b2c4def4f69a5f5d))
+
 ## [1.0.1](https://github.com/RonkTsang/ai-mode-exporter/compare/v1.0.0...v1.0.1) (2026-11-28)
 
 
