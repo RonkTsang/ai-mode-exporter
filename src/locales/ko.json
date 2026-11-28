@@ -1,4 +1,5 @@
 {
+  "extensionDescription": "Google 검색 AI 모드 대화를 Gemini·ChatGPT에서 이어가고, Markdown·PDF로 내보내거나 도구 모음에서 바로 질문하세요.",
   "common": {
     "cancel": "취소"
   },

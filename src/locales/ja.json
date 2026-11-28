@@ -1,4 +1,5 @@
 {
+  "extensionDescription": "Google 検索 AI モードの会話を Gemini や ChatGPT で続けたり、Markdown・PDF にエクスポートしたり、ツールバーから質問できます。",
   "common": {
     "cancel": "キャンセル"
   },

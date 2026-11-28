@@ -21,6 +21,7 @@ export default defineConfig({
       ? '🔴 AI Mode Exporter'
       : 'AI Mode Exporter — Continue in Gemini & ChatGPT',
     short_name: 'AI Mode Exporter',
+    description: '__MSG_extensionDescription__',
     // Support dynamic version from CI/CD pipeline (dry-run before semantic-release bumps package.json)
     version: process.env.RELEASE_VERSION || packageVersion,
     default_locale: 'en',

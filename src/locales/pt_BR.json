@@ -1,4 +1,5 @@
 {
+  "extensionDescription": "Continue conversas do Google AI Mode no Gemini ou ChatGPT, exporte em Markdown ou PDF ou pergunte pela barra de ferramentas.",
   "common": {
     "cancel": "Cancelar"
   },
