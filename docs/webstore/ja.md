@@ -4,56 +4,41 @@
 - **Category**: 生産性向上 / 検索ツール (Productivity / Search Tools)
 - **Title** (`43 / 75` chars CWS, `43 / 50` chars AMO):
   `AI Mode Exporter — Gemini や ChatGPT で会話を続ける`
-- **Short description** (`104 / 132` chars CWS, `104 / 250` chars AMO):
-  `Google 検索 AI モード（AI Mode）の会話を Markdown でエクスポートし、Gemini や ChatGPT で続けられます。ツールバーから AI Mode に直接質問することも可能です。`
+- **Short description** (`78 / 132` chars CWS, `78 / 250` chars AMO):
+  `Google 検索 AI モードの会話を Gemini や ChatGPT で続けたり、Markdown・PDF で保存したり、ツールバーから質問できます。`
 
 ## Full description (plain text for store dashboards)
 
 ```text
-AI Mode Exporter は、Google 検索 AI モード（AI Mode）向けの独立したブラウザ拡張機能です。残したい質問と回答だけをきれいな Markdown 形式でエクスポートし、Gemini や ChatGPT で会話を続けられます。ブラウザのツールバーから直接 AI Mode に質問することも可能です。
+AI Mode Exporter を使えば、Google 検索 AI モード（AI Mode）の会話を Gemini（きれいな Markdown ファイル添付として）や ChatGPT にそのまま引き継いで続けたり、必要なやり取りを Markdown や PDF で保存・きれいにコピーしたり、ツールバーから直接 AI Mode に質問したりできます。
 
-【主な機能】
+【AI Mode Exporter が選ばれる理由】
 
-• ツールバーから「AI Mode に質問」 — 拡張機能アイコンをクリックして質問を入力すると、表示中のページを離れずに新しいタブで Google 検索 AI モードを開けます。Enter で検索、Ctrl/Cmd+Enter で改行できます。
-• 必要なやり取りだけを選択 — AI Mode の回答が完了したら、入力欄の上にある「続ける…」（またはツールバーのポップアップ内の「このチャットを続ける…」）をクリックします。すべての質問と回答をプレビューし、回答の展開・折りたたみを行いながら、引き継ぎたいやり取りだけを選べます。
-• 見やすい Markdown エクスポート — 見出し、箇条書き・番号付きリスト、リンク、表を構造化された Markdown として保持するため、文脈が読みやすいまま引き継げます。
-• Gemini で続ける — 新しい Gemini チャットを開き、選択した会話を Markdown（.md）ファイルとして入力欄の下書きに添付します。
-• ChatGPT で続ける — 新しい ChatGPT チャットを開き、選択した会話をメッセージ入力欄に挿入します（長い選択内容はテキスト添付として表示される場合があります）。
-• 送信前に内容を確認 — 拡張機能がチャットメッセージを代わりに送信することはありません。インポートされた下書きを確認し、続けて聞きたいプロンプトを入力してから送信できます。
-• 9 言語に対応 — English、Deutsch、Español、Français、日本語、한국어、Português (Brasil)、简体中文、繁體中文に対応しています。
+• Gemini や ChatGPT でそのまま会話を深める — 選んだ Google AI Mode のやり取りを新しい Gemini の下書き（.md ファイル添付）や ChatGPT の入力欄へスムーズに引き継ぎ、ちょっとした検索を文章作成・コーディング・アイデア出しへすぐにつなげられます。
+• Markdown・PDF・きれいなコピーに対応 — 見出し、箇条書き、リンク、比較表などの構造を保ったまま、ワンクリックで Markdown（.md）ファイル保存、印刷用 PDF 出力、クリップボードへのコピーができます。
+• 含める内容を自由にコントロール — すべての質問と回答を一覧で確認し、長い回答を折りたたんだり展開したりしながら、スレッド全体ではなく自分が使いたいやり取りだけを選んで引き継ぎ・出力できます。
+• 送信前に内容を確認できる — 引き継いだ内容は下書きとして開かれ、自動で送信されることはありません。文脈を確認し、次のプロンプトを添えてから自分のタイミングで送信できます。
+• どのタブからでも AI Mode に質問 — 表示中のページを離れずに、ツールバーから新しい Google 検索 AI モードの質問をすぐ始められます。
 
 【使い方】
 
-1. Google 検索 AI モード（AI Mode）を開きます（またはツールバーの AI Mode Exporter アイコンをクリックして質問します）。
+1. Google 検索 AI モードを開きます（またはツールバーの拡張機能アイコンから質問します）。
 2. AI Mode の回答生成が完了したら、入力欄の上にある「続ける…」をクリックします。
-3. 引き継ぎたい質問と回答にチェックを入れ、「続ける場所」から Gemini または ChatGPT を選択します。
-4. 新しいタブでインポートされた下書きを確認し、次のプロンプトを入力して送信します。
+3. 必要なやり取りを選択し、Gemini や ChatGPT へ引き継ぐか、コピー・Markdown / PDF 保存を選びます。
+4. 新しいタブでインポートされた下書きを確認し、続けて聞きたい内容を入力して送信します。
 
-【こんな用途におすすめ】
+【プライバシー】
 
-• Google AI モードでのちょっとした検索から、ChatGPT や Gemini での本格的なブレインストーミング、執筆、コーディングへとつなげる。
-• 関係のないやり取りを省き、役に立つ回答だけを引き継ぐ。
-• 整理された表、リンク、ステップごとの比較を、再利用しやすい Markdown の文脈として保存・活用する。
+AI Mode Exporter は Google AI Mode の会話をブラウザ内でローカル処理し、開発者が運営するバックエンドや分析、トラッキングは一切使用しません。Google 検索・Gemini・ChatGPT へのアクセスは、選択されたやり取りを読み取り、ご希望のエクスポートや下書きを準備するためだけに使われ、メッセージを自動送信することはありません。
 
-【プライバシーと権限】
+【サポート】
 
-AI Mode Exporter は、プレビューやエクスポートのために Google AI モードの質問と回答を読み取ります。開発者が運営するバックエンドはなく、分析、広告、閲覧履歴の追跡も行いません。
-
-• ツールバーからの検索 — Google AI モードで質問を開くと、Google に質問が送信されます。
-• 一時的なローカル保存 — 選択した内容は引き継ぎのためにローカル保存され、インポート後に記録が削除されます。未使用の記録は 10 分で期限切れとなり、次回のブラウザー起動時または別の引き継ぎ開始時に削除されます。
-• サイトへのアクセス権限（Google 検索、Gemini、ChatGPT） — 拡張機能は Google AI モードの会話を読み取ります。送信先を選ぶと、選択した内容をそのサイトの下書きに挿入します。送信前でも送信先サービスが下書きや添付ファイルを処理する場合があります。
-
-【サポートとリンク】
-
-• ウェブサイト・ガイド: https://ai-mode-exporter.ronktsang.com
-• プライバシーポリシー: https://ai-mode-exporter.ronktsang.com/ja/privacy/
-• バグ報告・ソースコード: https://github.com/RonkTsang/ai-mode-exporter
-• メール: ronktsang@gmail.com
+ご質問・ご要望・不具合のご報告は https://ai-mode-exporter.ronktsang.com/ja/support/ までお寄せください。
 
 AI Mode Exporter は Gemini Power Kit の開発者による独立したオープンソース拡張機能であり、Google や OpenAI とは提携しておらず、承認や後援も受けていません。
 ```
 
 ## Search & SEO Reference (not for pasting as a tag dump)
 
-- **Primary keywords**: Google 検索 AI モード, Google AI Mode, AI Mode エクスポート, Markdown エクスポート, Gemini で続ける, ChatGPT で続ける, AI Mode ツールバー検索
-- **Suggested store tags (Firefox Add-ons / reference)**: `google ai mode`, `markdown エクスポート`, `gemini`, `chatgpt`, `ai 検索`, `生産性向上`
+- **Primary keywords**: Google 検索 AI モード, Gemini で続ける, ChatGPT で続ける, Google AI Mode PDF 保存, AI Mode Markdown エクスポート, AI Mode ツールバー検索
+- **Suggested store tags (Firefox Add-ons / reference)**: `google ai mode`, `gemini`, `chatgpt`, `markdown エクスポート`, `pdf 保存`, `ai 検索`, `生産性向上`
