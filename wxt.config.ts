@@ -3,6 +3,7 @@ import { defineConfig } from 'wxt'
 import type { WxtViteConfig } from 'wxt'
 import svgr from 'vite-plugin-svgr'
 import { reinjectableContentHosts } from './src/common/contentHosts'
+import { normalizeZipTimestamps } from './scripts/normalizeZipTimestamps.ts'
 
 type WxtVitePlugin = NonNullable<WxtViteConfig['plugins']>[number]
 const packageVersion = (
@@ -43,6 +44,9 @@ export default defineConfig({
       if (wxt.config.command === 'serve') return
       const previewIndex = entrypoints.findIndex(({ name }) => name === 'shadow-preview')
       if (previewIndex !== -1) entrypoints.splice(previewIndex, 1)
+    },
+    async 'zip:extension:done'(_wxt, zipPath) {
+      await normalizeZipTimestamps(zipPath)
     },
   },
   vite: () => ({
