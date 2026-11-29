@@ -7,7 +7,7 @@ AI Mode Exporter를 사용하면 Google 검색 AI 모드에서 선택한 질문�
 
 ## 선택한 질문과 답변을 ChatGPT로 가져오기
 
-1. [Chrome에 AI Mode Exporter를 설치](/ko/guide/install-and-troubleshoot/#소스에서-설치)한 뒤 [Google AI 모드](https://www.google.com/search?udm=50)를 열고 답변이 완료될 때까지 기다립니다.
+1. [Chrome 웹 스토어에서 AI Mode Exporter를 설치](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)한 뒤 [Google AI 모드](https://www.google.com/search?udm=50)를 열고 답변이 완료될 때까지 기다립니다.
 2. AI 모드 입력창 위의 **계속하기…**를 클릭하고 가져올 질문과 답변을 선택합니다. **계속할 플랫폼**에서 **ChatGPT**를 고릅니다.
 3. 새 ChatGPT 초안에 가져온 내용이 표시될 때까지 기다립니다. 긴 내용은 텍스트 첨부 파일로 바뀔 수 있습니다.
 4. “이 비교를 체크리스트로 정리하고 추가로 확인할 점을 알려 줘”처럼 요청을 입력합니다. 보내기 전에 초안을 확인하세요.

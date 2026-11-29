@@ -7,7 +7,7 @@ description: 在 AI Mode Exporter 中选择要保留的 Google AI 模式问答�
 
 ## 打开「另存为」菜单
 
-1. [安装 AI Mode Exporter](/zh-cn/guide/install-and-troubleshoot/#从源代码安装)，打开一段 [Google AI 模式](https://www.google.com/search?udm=50)对话，等待回答完成。
+1. [从 Chrome 应用商店安装 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)，打开一段 [Google AI 模式](https://www.google.com/search?udm=50)对话，等待回答完成。
 2. 点击输入框上方的**继续对话…**。勾选要保存的问答，或点击**全选**。
 3. 点击对话框右下角的**在其他平台继续**，打开**另存为**子菜单。
 

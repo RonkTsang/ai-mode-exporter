@@ -7,7 +7,7 @@ AI Mode Exporter reprend une sélection de questions et réponses Google AI Mode
 
 ## Transférer une sélection de questions et réponses vers ChatGPT
 
-1. [Installez AI Mode Exporter dans Chrome](/fr/guide/install-and-troubleshoot/), puis ouvrez [Google AI Mode](https://www.google.com/search?udm=50) et attendez la fin de la réponse.
+1. [Installez AI Mode Exporter depuis le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), puis ouvrez [Google AI Mode](https://www.google.com/search?udm=50) et attendez la fin de la réponse.
 2. Cliquez sur **Continuer avec…** au-dessus du champ de saisie AI Mode. Sélectionnez les échanges souhaités et choisissez **ChatGPT** dans le menu **Continuer dans**.
 3. Attendez que le nouveau brouillon ChatGPT affiche le contexte importé. ChatGPT peut convertir une longue sélection en pièce jointe texte.
 4. Ajoutez votre demande, par exemple : « Transforme cette comparaison en liste de vérification et signale les points que je dois encore vérifier. » Relisez le brouillon avant de l’envoyer.

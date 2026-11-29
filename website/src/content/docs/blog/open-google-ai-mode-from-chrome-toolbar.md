@@ -9,7 +9,7 @@ AI Mode Exporter adds a quick search box to your Chrome toolbar so you can start
 
 Chrome hides newly installed extensions in the **Extensions** menu by default. Pinning AI Mode Exporter keeps it one click away:
 
-1. [Install AI Mode Exporter in desktop Chrome](/guide/install-and-troubleshoot/#install-from-source) if you have not already.
+1. [Install AI Mode Exporter from the Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) if you have not already.
 2. Click Chrome’s **Extensions** icon (the puzzle piece) in the top-right corner of the toolbar.
 3. Click the pin icon next to **AI Mode Exporter** so its icon stays visible on your toolbar.
 

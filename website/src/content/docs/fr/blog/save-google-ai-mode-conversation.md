@@ -5,7 +5,7 @@ description: Découvrez comment enregistrer une sélection de questions et répo
 
 AI Mode Exporter vous permet d’enregistrer sur votre appareil une sélection de questions et réponses d’une conversation Google AI Mode. Vous pouvez la télécharger au format Markdown ou l’enregistrer en PDF depuis l’aperçu avant impression.
 
-[Installez AI Mode Exporter dans Chrome](/fr/guide/install-and-troubleshoot/) si l’extension n’est pas encore installée.
+[Installez AI Mode Exporter depuis le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) si l’extension n’est pas encore installée.
 
 ## Sélectionner les questions et réponses
 

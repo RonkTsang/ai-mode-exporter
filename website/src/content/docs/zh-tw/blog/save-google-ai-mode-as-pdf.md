@@ -5,7 +5,7 @@ description: 透過 AI Mode Exporter 的本機列印預覽，將 Google AI 模�
 
 AI Mode Exporter 的 PDF 預覽可將選取的問題與回答整理成易讀文件，供你儲存或列印。
 
-如果尚未安裝，請先[在 Chrome 安裝 AI Mode Exporter](/zh-tw/guide/install-and-troubleshoot/)。
+如果尚未安裝，請先[從 Chrome 線上應用程式商店安裝 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)。
 
 ## 選取問題與回答
 

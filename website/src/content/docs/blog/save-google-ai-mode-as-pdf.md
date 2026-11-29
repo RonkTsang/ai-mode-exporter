@@ -7,7 +7,7 @@ Use AI Mode Exporter to turn selected questions and answers from Google AI Mode 
 
 ## Open the PDF preview
 
-1. [Install AI Mode Exporter](/guide/install-and-troubleshoot/#install-from-source), open your conversation in [Google AI Mode](https://www.google.com/search?udm=50), and wait for the answer to finish.
+1. [Install AI Mode Exporter from the Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), open your conversation in [Google AI Mode](https://www.google.com/search?udm=50), and wait for the answer to finish.
 2. Click **Continue in…** above the input. Check the turns you want to save, or choose **Select all** for the entire conversation.
 3. Open **Continue in** at the bottom right and choose **Save as → PDF…**. The extension opens a local preview in a new tab.
 

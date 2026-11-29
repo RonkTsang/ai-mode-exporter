@@ -5,7 +5,7 @@ description: AI Mode Exporter를 사용해 Google AI 모드에서 선택한 질�
 
 Google AI 모드에서 선택한 내용을 Markdown으로 저장하면 나중에 읽거나 편집하고 텍스트 편집기에서 활용할 수 있습니다.
 
-아직 설치하지 않았다면 [Chrome에 AI Mode Exporter를 설치](/ko/guide/install-and-troubleshoot/)하세요.
+아직 설치하지 않았다면 [Chrome 웹 스토어에서 AI Mode Exporter를 설치](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)하세요.
 
 ## 질문과 답변 선택하기
 

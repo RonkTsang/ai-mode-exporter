@@ -5,7 +5,7 @@ description: AI Mode Exporter의 로컬 인쇄 미리보기에서 Google AI 모�
 
 AI Mode Exporter의 PDF 미리보기에서 선택한 질문과 답변을 읽기 쉬운 문서로 저장하거나 인쇄할 수 있습니다.
 
-아직 설치하지 않았다면 [Chrome에 AI Mode Exporter를 설치](/ko/guide/install-and-troubleshoot/)하세요.
+아직 설치하지 않았다면 [Chrome 웹 스토어에서 AI Mode Exporter를 설치](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)하세요.
 
 ## 질문과 답변 선택하기
 

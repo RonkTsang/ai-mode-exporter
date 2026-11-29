@@ -7,7 +7,7 @@ AI Mode Exporter を使うと、Google 検索の AI モードで選んだ質問�
 
 ## 選んだ質問と回答を Gemini に引き継ぐ
 
-1. [Chrome に AI Mode Exporter をインストール](/ja/guide/install-and-troubleshoot/#ソースからインストールする)し、[Google AI モード](https://www.google.com/search?udm=50)を開いて回答が完了するまで待ちます。
+1. [Chrome ウェブストアから AI Mode Exporter をインストール](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)し、[Google AI モード](https://www.google.com/search?udm=50)を開いて回答が完了するまで待ちます。
 2. 入力欄の上にある**続ける…**をクリックします。Gemini に必要な質問と回答を選び、**続ける場所**から **Gemini** を選択します。
 3. 新しい Gemini の下書きに Markdown 添付ファイルが表示されたことを確認します。「添付した路線比較をもとに、3 日間の鉄道旅行を計画して」のように続けて入力します。
 4. 下書きを確認し、準備ができたら送信します。

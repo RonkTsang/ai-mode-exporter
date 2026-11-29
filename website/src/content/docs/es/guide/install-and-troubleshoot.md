@@ -1,7 +1,13 @@
 ---
 title: Instalación y solución de problemas
-description: Instala AI Mode Exporter desde el código fuente y soluciona problemas con el botón Continuar o con borradores vacíos de Gemini o ChatGPT.
+description: Instala AI Mode Exporter desde Chrome Web Store o el código fuente y soluciona problemas con el botón Continuar o borradores vacíos.
 ---
+
+## Instalar desde Chrome Web Store
+
+1. Abre [AI Mode Exporter en Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) en Chrome para ordenador.
+2. Haz clic en **Añadir a Chrome** y confirma la instalación.
+3. Vuelve a cargar cualquier pestaña del Modo IA de Google que ya tuvieras abierta.
 
 ## Instalar desde el código fuente
 

@@ -5,7 +5,7 @@ description: Lade ausgewählte Fragen und Antworten aus Google AI Mode mit AI Mo
 
 Speichere eine Auswahl aus Google AI Mode als Markdown, um sie später zu lesen, zu bearbeiten oder in einem Texteditor weiterzuverwenden.
 
-[Installiere AI Mode Exporter in Chrome](/de/guide/install-and-troubleshoot/), falls die Erweiterung noch nicht eingerichtet ist.
+[Installiere AI Mode Exporter aus dem Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), falls die Erweiterung noch nicht eingerichtet ist.
 
 ## Wähle Fragen und Antworten aus
 

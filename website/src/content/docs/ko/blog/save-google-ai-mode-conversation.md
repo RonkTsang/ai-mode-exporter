@@ -5,7 +5,7 @@ description: AI Mode Exporter를 사용해 Google AI 모드에서 선택한 질�
 
 AI Mode Exporter를 사용하면 Google AI 모드 대화에서 선택한 질문과 답변을 기기에 저장할 수 있습니다. Markdown 파일로 다운로드하거나 인쇄 미리보기에서 PDF로 저장하세요.
 
-아직 설치하지 않았다면 [Chrome에 AI Mode Exporter를 설치](/ko/guide/install-and-troubleshoot/)하세요.
+아직 설치하지 않았다면 [Chrome 웹 스토어에서 AI Mode Exporter를 설치](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)하세요.
 
 ## 질문과 답변 선택하기
 

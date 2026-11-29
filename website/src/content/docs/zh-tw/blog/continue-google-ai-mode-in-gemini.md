@@ -7,7 +7,7 @@ description: 將選取的 Google AI 模式問題與回答以 Markdown 附件帶�
 
 ## 將選取的問題與回答傳到 Gemini
 
-1. [在 Chrome 安裝 AI Mode Exporter](/zh-tw/guide/install-and-troubleshoot/#從原始碼安裝)，接著開啟 [Google AI 模式](https://www.google.com/search?udm=50)，等待回答完成。
+1. [從 Chrome 線上應用程式商店安裝 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)，接著開啟 [Google AI 模式](https://www.google.com/search?udm=50)，等待回答完成。
 2. 點選輸入框上方的**繼續對話…**，選取 Gemini 需要的問答，再從**在其他平台繼續**選擇 **Gemini**。
 3. 確認新的 Gemini 草稿中出現 Markdown 附件。輸入後續要求，例如：「根據附件中的路線比較，安排三天的火車旅行行程。」
 4. 檢查草稿，準備好後再送出。

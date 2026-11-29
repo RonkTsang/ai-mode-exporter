@@ -12,6 +12,8 @@ import chatgptLogo from '../../../src/entrypoints/ai-mode-continue/logos/chatgpt
 const { entry, id, locale, siteTitleHref } = Astro.locals.starlightRoute;
 const { home, hero } = entry.data;
 const showHome = id === (locale ?? '') && home && hero;
+const storeActions = hero?.actions.filter(({ link }) => link.includes('chromewebstore.google.com')) ?? [];
+const otherActions = hero?.actions.filter(({ link }) => !link.includes('chromewebstore.google.com')) ?? [];
 const destinations = home && [
   {
     name: 'Gemini',
@@ -42,10 +44,34 @@ const destinations = home && [
         </p>
         <h1 id="_top" data-page-title class="home-heading" set:html={hero.title ?? entry.data.title} />
         {hero.tagline && <p class="hero-tagline" set:html={hero.tagline} />}
-        <div class="hero-actions">
-          {hero.actions.map(({ text, link, variant }) => (
-            <a class:list={['hero-action', { primary: variant === 'primary' }]} href={link}>{text}</a>
-          ))}
+        <div class="hero-cta">
+          {storeActions.length > 0 && (
+            <div class="store-badges">
+              {storeActions.map(({ text, link }) => (
+                <a
+                  class="store-badge"
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={text}
+                >
+                  <span class="store-badge-label">{text}</span>
+                  <img
+                    src="/store-badges/chrome-web-store.png"
+                    alt=""
+                    aria-hidden="true"
+                    width="496"
+                    height="150"
+                  />
+                </a>
+              ))}
+            </div>
+          )}
+          <div class="hero-actions">
+            {otherActions.map(({ text, link, variant }) => (
+              <a class:list={['hero-action', { primary: variant === 'primary' }]} href={link}>{text}</a>
+            ))}
+          </div>
         </div>
         <div class="mobile-language md:sl-hidden">
           <LanguageSelect />
@@ -200,12 +226,74 @@ const destinations = home && [
     color: var(--home-ink);
   }
 
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-block-start: 1.75rem;
+  }
+
+  .store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .store-badge {
+    display: inline-grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    align-items: center;
+    gap: 0.45rem;
+    min-inline-size: 13.5rem;
+    padding: 0.75rem 1.15rem;
+    border: 1.5px solid var(--home-border);
+    border-radius: 0.9rem;
+    background: #ffffff;
+    color: #202d3c;
+    text-decoration: none;
+    box-shadow: var(--home-shadow);
+    transition: border-color 180ms ease-out, transform 180ms ease-out;
+  }
+
+  .store-badge:hover {
+    border-color: var(--home-accent);
+  }
+
+  .store-badge:active {
+    transform: scale(0.98);
+  }
+
+  .store-badge-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: #104bdc;
+  }
+
+  .store-badge img {
+    display: block;
+    inline-size: auto;
+    block-size: 2.15rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .store-badge {
+      transition: none;
+    }
+
+    .store-badge:active {
+      transform: none;
+    }
+  }
+
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.65rem;
-    margin-block-start: 1.75rem;
   }
 
   .hero-action {

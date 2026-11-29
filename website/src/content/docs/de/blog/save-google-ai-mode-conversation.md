@@ -5,7 +5,7 @@ description: So speicherst du ausgewählte Fragen und Antworten aus Google AI Mo
 
 Mit AI Mode Exporter speicherst du ausgewählte Fragen und Antworten aus einer Google-AI-Mode-Unterhaltung lokal auf deinem Gerät. Du kannst sie als Markdown-Datei herunterladen oder in der Druckvorschau als PDF speichern.
 
-[Installiere AI Mode Exporter in Chrome](/de/guide/install-and-troubleshoot/), falls die Erweiterung noch nicht eingerichtet ist.
+[Installiere AI Mode Exporter aus dem Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), falls die Erweiterung noch nicht eingerichtet ist.
 
 ## Wähle Fragen und Antworten aus
 

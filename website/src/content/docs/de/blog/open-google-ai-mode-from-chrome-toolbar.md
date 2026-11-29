@@ -9,7 +9,7 @@ AI Mode Exporter fügt deiner Chrome-Symbolleiste ein kompaktes Suchfeld hinzu, 
 
 Standardmäßig blendet Chrome neu installierte Erweiterungen im Menü **Erweiterungen** aus. Wenn du AI Mode Exporter anheftest, ist das Suchfeld immer nur einen Klick entfernt:
 
-1. [Installiere AI Mode Exporter in Chrome auf dem Desktop](/de/guide/install-and-troubleshoot/), falls noch nicht geschehen.
+1. [Installiere AI Mode Exporter aus dem Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) in Chrome auf dem Desktop, falls noch nicht geschehen.
 2. Klicke oben rechts in der Symbolleiste auf das **Erweiterungen**-Symbol von Chrome (das Puzzleteil).
 3. Klicke neben **AI Mode Exporter** auf das Pin-Symbol, damit das Symbol dauerhaft in deiner Symbolleiste sichtbar bleibt.
 

@@ -7,7 +7,7 @@ AI Mode Exporter を使うと、Google 検索の AI モードで選んだ質問�
 
 ## 選んだ質問と回答を ChatGPT に引き継ぐ
 
-1. [Chrome に AI Mode Exporter をインストール](/ja/guide/install-and-troubleshoot/#ソースからインストールする)し、[Google AI モード](https://www.google.com/search?udm=50)を開いて回答が完了するまで待ちます。
+1. [Chrome ウェブストアから AI Mode Exporter をインストール](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)し、[Google AI モード](https://www.google.com/search?udm=50)を開いて回答が完了するまで待ちます。
 2. AI モードの入力欄の上にある**続ける…**をクリックし、引き継ぎたい質問と回答を選びます。**続ける場所**から **ChatGPT** を選択します。
 3. 新しい ChatGPT の下書きに内容が表示されるまで待ちます。長い内容はテキストの添付ファイルになる場合があります。
 4. 「この比較をチェックリストにまとめ、追加で確認が必要な点を挙げて」のように依頼を追加します。送信する前に下書きを確認してください。

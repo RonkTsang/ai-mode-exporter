@@ -7,7 +7,7 @@ AI Mode Exporter 可以将 Google 搜索 AI 模式中的部分问题和回答带
 
 ## 将所选问题和回答转到 ChatGPT
 
-1. [在 Chrome 中安装 AI Mode Exporter](/zh-cn/guide/install-and-troubleshoot/#从源代码安装)，然后打开 [Google AI 模式](https://www.google.com/search?udm=50)，等待回答完成。
+1. [从 Chrome 应用商店安装 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)，然后打开 [Google AI 模式](https://www.google.com/search?udm=50)，等待回答完成。
 2. 点击 AI 模式输入框上方的**继续对话…**，选择要带走的问答，然后在**在其他平台继续**中选择 **ChatGPT**。
 3. 等待新 ChatGPT 草稿显示导入内容。较长内容可能会变成文本附件。
 4. 补充请求，例如：“请将这份比较整理成检查表，并指出我还需要核实哪些信息。”发送前请检查草稿。

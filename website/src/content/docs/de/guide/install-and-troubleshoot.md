@@ -1,7 +1,13 @@
 ---
 title: Installation und Fehlerbehebung
-description: AI Mode Exporter aus dem Quellcode installieren und Probleme mit einer fehlenden Schaltfläche „Weiter mit…“ oder einem leeren Gemini- oder ChatGPT-Entwurf beheben.
+description: AI Mode Exporter aus dem Chrome Web Store oder aus dem Quellcode installieren und fehlende Schaltflächen oder leere Entwürfe beheben.
 ---
+
+## Über den Chrome Web Store installieren
+
+1. Öffne [AI Mode Exporter im Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) in Chrome auf dem Desktop.
+2. Klicke auf **Hinzufügen** und bestätige die Installation.
+3. Lade bereits geöffnete Google-AI-Mode-Tabs neu.
 
 ## Installation aus dem Quellcode
 

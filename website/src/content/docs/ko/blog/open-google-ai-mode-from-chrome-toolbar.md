@@ -9,7 +9,7 @@ AI Mode Exporter는 Chrome 툴바에 빠른 검색창을 추가해 주어, 보�
 
 Chrome은 새로 설치한 확장 프로그램을 기본적으로 **확장 프로그램** 메뉴 안에 숨겨 둡니다. AI Mode Exporter를 고정해 두면 클릭 한 번으로 바로 열 수 있습니다:
 
-1. 아직 설치하지 않았다면 먼저 [데스크톱 Chrome에 AI Mode Exporter를 설치](/ko/guide/install-and-troubleshoot/#소스에서-설치)합니다.
+1. 아직 설치하지 않았다면 먼저 [Chrome 웹 스토어에서 AI Mode Exporter를 설치](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)합니다.
 2. 툴바 오른쪽 상단에 있는 Chrome **확장 프로그램** 아이콘(퍼즐 조각 모양)을 클릭합니다.
 3. **AI Mode Exporter** 옆의 고정 아이콘을 클릭해 툴바에 아이콘이 계속 표시되도록 합니다.
 

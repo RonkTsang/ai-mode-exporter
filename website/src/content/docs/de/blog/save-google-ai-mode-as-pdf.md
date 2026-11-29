@@ -5,7 +5,7 @@ description: Erstelle über die lokale Druckvorschau von AI Mode Exporter ein PD
 
 Mit der PDF-Vorschau von AI Mode Exporter kannst du ausgewählte Fragen und Antworten als übersichtliches Dokument speichern oder drucken.
 
-[Installiere AI Mode Exporter in Chrome](/de/guide/install-and-troubleshoot/), falls die Erweiterung noch nicht eingerichtet ist.
+[Installiere AI Mode Exporter aus dem Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), falls die Erweiterung noch nicht eingerichtet ist.
 
 ## Wähle Fragen und Antworten aus
 

@@ -7,7 +7,7 @@ AI Mode Exporter lets you save an entire Google AI Mode conversation or just the
 
 ## Open the Save as menu
 
-1. [Install AI Mode Exporter](/guide/install-and-troubleshoot/#install-from-source) and open a conversation in [Google AI Mode](https://www.google.com/search?udm=50). Wait for the answer to finish.
+1. [Install AI Mode Exporter from the Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) and open a conversation in [Google AI Mode](https://www.google.com/search?udm=50). Wait for the answer to finish.
 2. Click **Continue in…** above the input. Check the turns you want to export, or choose **Select all**.
 3. Open **Continue in** at the bottom right of the dialog, then open **Save as**.
 

@@ -7,7 +7,7 @@ O AI Mode Exporter leva as perguntas e respostas selecionadas do Modo IA da Pesq
 
 ## Transfira perguntas e respostas selecionadas para o ChatGPT
 
-1. [Instale o AI Mode Exporter no Chrome](/pt-br/guide/install-and-troubleshoot/#instalar-a-partir-do-código-fonte), abra o [Modo IA do Google](https://www.google.com/search?udm=50) e aguarde o fim da resposta.
+1. [Instale o AI Mode Exporter pela Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), abra o [Modo IA do Google](https://www.google.com/search?udm=50) e aguarde o fim da resposta.
 2. Clique em **Continuar em…** acima do campo de entrada do Modo IA. Selecione as perguntas e respostas desejadas e escolha **ChatGPT** em **Continuar no**.
 3. Aguarde o contexto importado aparecer no novo rascunho do ChatGPT. Uma seleção longa pode ser transformada em um arquivo de texto anexo pelo ChatGPT.
 4. Adicione seu pedido, por exemplo: “Transforme esta comparação em uma lista de verificação e indique os detalhes que ainda preciso confirmar”. Revise o rascunho antes de enviar.

@@ -7,7 +7,7 @@ Con AI Mode Exporter puedes incluir preguntas y respuestas seleccionadas de una 
 
 ## Transfiere preguntas y respuestas seleccionadas a Gemini
 
-1. [Instala AI Mode Exporter en Chrome](/es/guide/install-and-troubleshoot/#instalar-desde-el-código-fuente), abre el [Modo IA de Google](https://www.google.com/search?udm=50) y espera a que termine la respuesta.
+1. [Instala AI Mode Exporter desde Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), abre el [Modo IA de Google](https://www.google.com/search?udm=50) y espera a que termine la respuesta.
 2. Haz clic en **Continuar en…** encima del cuadro de entrada. Selecciona las preguntas y respuestas que Gemini necesita y elige **Gemini** en **Continuar en**.
 3. Comprueba que aparezca un archivo Markdown adjunto en el nuevo borrador de Gemini. Escribe una pregunta de seguimiento, por ejemplo: «Usa la comparación de rutas adjunta para planificar un viaje en tren de tres días».
 4. Revisa el borrador y envíalo cuando quieras.

@@ -9,7 +9,7 @@ AI Mode Exporter は、Chrome のツールバーにクイック検索ボック�
 
 Chrome では、新しくインストールした拡張機能はデフォルトで**拡張機能**メニュー内に隠れています。AI Mode Exporter を固定しておくと、ワンクリックでいつでも呼び出せます。
 
-1. まだの場合は、[デスクトップ版 Chrome に AI Mode Exporter をインストール](/ja/guide/install-and-troubleshoot/#ソースからインストールする)します。
+1. まだの場合は、[Chrome ウェブストアから AI Mode Exporter をインストール](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)します。
 2. ツールバー右上にある Chrome の**拡張機能**アイコン（パズルのピースのアイコン）をクリックします。
 3. **AI Mode Exporter** の横にあるピンアイコンをクリックして、ツールバーにアイコンを常に表示させます。
 

@@ -84,7 +84,28 @@ export const onRequest = defineRouteMiddleware(({ locals, site, url }) => {
   if (slug === '') {
     const pageTitle = head.find(({ tag }) => tag === 'title');
     if (pageTitle) pageTitle.content = title;
-    head.push(structuredDataTag({ ...website, description }));
+    head.push(
+      structuredDataTag({ ...website, description }),
+      structuredDataTag({
+        '@type': 'SoftwareApplication',
+        name: siteTitle,
+        description,
+        applicationCategory: 'BrowserApplication',
+        operatingSystem: 'Chrome, Chromium-based browsers',
+        url: canonical,
+        installUrl: 'https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site',
+        sameAs: [
+          'https://github.com/RonkTsang/ai-mode-exporter',
+          'https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg',
+        ],
+        author,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      }),
+    );
   } else if (isPost) {
     head.push(structuredDataTag({
       '@type': 'BlogPosting',

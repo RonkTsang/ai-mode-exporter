@@ -33,6 +33,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Getting started',
     '',
+    '- [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site): Install AI Mode Exporter in desktop Chrome.',
     link(home),
     link(docsById.get('guide/quick-start')!),
     link(docsById.get('guide/install-and-troubleshoot')!),

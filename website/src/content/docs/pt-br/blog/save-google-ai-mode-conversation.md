@@ -5,7 +5,7 @@ description: Aprenda a salvar perguntas e respostas selecionadas do Modo IA do G
 
 O AI Mode Exporter permite salvar no seu dispositivo perguntas e respostas selecionadas de uma conversa do Modo IA do Google. Você pode baixá-las como arquivo Markdown ou salvá-las em PDF pela prévia de impressão.
 
-[Instale o AI Mode Exporter no Chrome](/pt-br/guide/install-and-troubleshoot/) caso ainda não tenha feito isso.
+[Instale o AI Mode Exporter pela Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) caso ainda não tenha feito isso.
 
 ## Selecione as perguntas e respostas
 

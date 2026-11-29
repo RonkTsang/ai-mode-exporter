@@ -7,7 +7,7 @@ description: 在 Chrome 中将 Google AI 模式的回答或整段对话导出为
 
 ## 打开本地 PDF 预览
 
-1. [安装 AI Mode Exporter](/zh-cn/guide/install-and-troubleshoot/#从源代码安装)，打开 [Google AI 模式](https://www.google.com/search?udm=50)对话并等待回答完成。
+1. [从 Chrome 应用商店安装 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)，打开 [Google AI 模式](https://www.google.com/search?udm=50)对话并等待回答完成。
 2. 点击输入框上方的**继续对话…**。勾选要保存的问答，或点击**全选**保存整段对话。
 3. 点击右下角的**在其他平台继续**，选择**另存为 → PDF…**。扩展会在新标签页中打开本地预览。
 

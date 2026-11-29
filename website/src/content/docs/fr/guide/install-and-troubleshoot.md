@@ -1,7 +1,13 @@
 ---
 title: Installation et dépannage
-description: Installer AI Mode Exporter depuis les sources et résoudre l’absence du bouton « Continuer avec… » ou d’un brouillon Gemini ou ChatGPT vide.
+description: Installer AI Mode Exporter depuis le Chrome Web Store ou les sources et résoudre l’absence du bouton Continuer ou d’un brouillon vide.
 ---
+
+## Installer depuis le Chrome Web Store
+
+1. Ouvrez [AI Mode Exporter sur le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) dans Chrome sur ordinateur.
+2. Cliquez sur **Ajouter à Chrome**, puis confirmez l’installation.
+3. Actualisez les onglets Google AI Mode déjà ouverts.
 
 ## Installer depuis les sources
 

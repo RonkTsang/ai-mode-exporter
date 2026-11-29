@@ -7,7 +7,7 @@ description: 在 Chrome 中将 Google AI 模式的回答或整段对话下载为
 
 ## 下载 Markdown 文件
 
-1. [安装 AI Mode Exporter](/zh-cn/guide/install-and-troubleshoot/#从源代码安装)，打开 [Google AI 模式](https://www.google.com/search?udm=50)对话并等待回答完成。
+1. [从 Chrome 应用商店安装 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)，打开 [Google AI 模式](https://www.google.com/search?udm=50)对话并等待回答完成。
 2. 点击输入框上方的**继续对话…**，勾选要保留的问答。只想保存一条回答时，只勾选对应问答。要保存整段对话，点击**全选**。
 3. 点击右下角的**在其他平台继续**，选择**另存为 → Markdown**。
 4. 在 Chrome 的下载记录中找到 `.md` 文件。如果 Chrome 询问保存位置，选择文件夹并确认。

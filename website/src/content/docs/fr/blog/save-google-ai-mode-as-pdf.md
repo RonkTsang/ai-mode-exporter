@@ -5,7 +5,7 @@ description: Créez un PDF à partir d’une sélection Google AI Mode grâce à
 
 L’aperçu PDF d’AI Mode Exporter vous permet d’enregistrer ou d’imprimer une sélection de questions et réponses dans un document facile à consulter.
 
-[Installez AI Mode Exporter dans Chrome](/fr/guide/install-and-troubleshoot/) si l’extension n’est pas encore installée.
+[Installez AI Mode Exporter depuis le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) si l’extension n’est pas encore installée.
 
 ## Sélectionner les questions et réponses
 
