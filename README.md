@@ -47,6 +47,9 @@ Run `pnpm dev` for watch mode and load `.output/chrome-mv3-dev` in Chrome.
 Use `pnpm compile` to type-check, `pnpm test:run` to run tests, and
 `pnpm dev:website` to preview the documentation site.
 
+Run `pnpm e2e` after building the extension and installing Chromium. See the
+[browser regression guide](docs/agent_guides/live-regression.md) for setup and live checks.
+
 See [AGENTS.md](AGENTS.md) for more commands and repository conventions.
 
 ## License

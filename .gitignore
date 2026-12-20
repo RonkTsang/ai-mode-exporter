@@ -34,3 +34,6 @@ __pycache__/
 *.py[cod]
 
 .notes/
+
+# Dedicated Chromium login and private live regression baseline
+.ame-monitor/
