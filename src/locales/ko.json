@@ -46,5 +46,29 @@
     "title": "AI Mode 대화",
     "savePdf": "인쇄 / PDF로 저장",
     "unavailable": "이 PDF 미리보기를 사용할 수 없습니다. 대화를 다시 내보내 주세요."
+  },
+  "settings": {
+    "title": "설정",
+    "back": "뒤로",
+    "close": "닫기",
+    "section": "사용자 지정 텍스트",
+    "description": "선택한 대화 앞이나 뒤에 텍스트를 추가합니다. 변경 사항은 이 기기에 저장됩니다.",
+    "before": "대화 앞",
+    "after": "대화 뒤",
+    "applyTo": "사용자 지정 텍스트 포함 대상",
+    "transfer": "Gemini 또는 ChatGPT에서 계속",
+    "markdown": "Markdown 다운로드",
+    "copy": "클립보드에 복사",
+    "pdf": "PDF",
+    "saved": "저장됨",
+    "saving": "저장 중…",
+    "error": "변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
+    "loadError": "설정을 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "reset": "기본값 복원",
+    "confirmReset": "사용자 지정 텍스트를 지우고 기본값을 복원할까요?",
+    "confirm": "지우고 재설정",
+    "empty": "사용자 지정 텍스트를 포함할 작업을 하나 이상 선택하세요.",
+    "skip": "이번 내보내기에서 사용자 지정 텍스트 건너뛰기"
   }
 }

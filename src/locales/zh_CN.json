@@ -46,5 +46,29 @@
     "title": "AI Mode 对话",
     "savePdf": "打印 / 另存为 PDF",
     "unavailable": "此 PDF 预览不可用，请重新导出对话。"
+  },
+  "settings": {
+    "title": "设置",
+    "back": "返回",
+    "close": "关闭",
+    "section": "自定义文本",
+    "description": "在所选对话前后添加文本。更改会保存在此设备上。",
+    "before": "对话之前",
+    "after": "对话之后",
+    "applyTo": "在哪些操作中包含自定义文本",
+    "transfer": "在 Gemini 或 ChatGPT 中继续",
+    "markdown": "下载 Markdown",
+    "copy": "复制到剪贴板",
+    "pdf": "PDF",
+    "saved": "已保存",
+    "saving": "正在保存…",
+    "error": "无法保存更改，请重试。",
+    "loadError": "无法加载设置。",
+    "retry": "重试",
+    "reset": "恢复默认设置",
+    "confirmReset": "清除自定义文本并恢复默认设置？",
+    "confirm": "清除并重置",
+    "empty": "请选择至少一项操作以包含自定义文本。",
+    "skip": "本次导出跳过自定义文本"
   }
 }

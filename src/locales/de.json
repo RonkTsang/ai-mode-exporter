@@ -46,5 +46,29 @@
     "title": "AI Mode-Unterhaltung",
     "savePdf": "Drucken / Als PDF speichern",
     "unavailable": "Diese PDF-Vorschau ist nicht verfügbar. Exportiere die Unterhaltung erneut."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "back": "Zurück",
+    "close": "Schließen",
+    "section": "Eigener Text",
+    "description": "Text vor oder nach dem ausgewählten Gespräch hinzufügen. Änderungen werden auf diesem Gerät gespeichert.",
+    "before": "Vor dem Gespräch",
+    "after": "Nach dem Gespräch",
+    "applyTo": "Eigenen Text hinzufügen bei",
+    "transfer": "In Gemini oder ChatGPT fortsetzen",
+    "markdown": "Markdown-Download",
+    "copy": "In die Zwischenablage kopieren",
+    "pdf": "PDF",
+    "saved": "Gespeichert",
+    "saving": "Wird gespeichert…",
+    "error": "Änderungen konnten nicht gespeichert werden. Erneut versuchen.",
+    "loadError": "Einstellungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "reset": "Standardwerte wiederherstellen",
+    "confirmReset": "Eigenen Text löschen und Standardwerte wiederherstellen?",
+    "confirm": "Löschen und zurücksetzen",
+    "empty": "Mindestens eine Aktion für eigenen Text auswählen.",
+    "skip": "Eigenen Text für diesen Export überspringen"
   }
 }

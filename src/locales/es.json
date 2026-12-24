@@ -46,5 +46,29 @@
     "title": "Conversación de AI Mode",
     "savePdf": "Imprimir / Guardar como PDF",
     "unavailable": "Esta vista previa del PDF no está disponible. Exporta la conversación de nuevo."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "back": "Atrás",
+    "close": "Cerrar",
+    "section": "Texto personalizado",
+    "description": "Añade texto antes o después de la conversación seleccionada. Los cambios se guardan en este dispositivo.",
+    "before": "Antes de la conversación",
+    "after": "Después de la conversación",
+    "applyTo": "Incluir texto personalizado en",
+    "transfer": "Continuar en Gemini o ChatGPT",
+    "markdown": "Descarga Markdown",
+    "copy": "Copiar al portapapeles",
+    "pdf": "PDF",
+    "saved": "Guardado",
+    "saving": "Guardando…",
+    "error": "No se pudieron guardar los cambios. Inténtalo de nuevo.",
+    "loadError": "No se pudieron cargar los ajustes.",
+    "retry": "Reintentar",
+    "reset": "Restaurar valores predeterminados",
+    "confirmReset": "¿Borrar el texto personalizado y restaurar los valores predeterminados?",
+    "confirm": "Borrar y restablecer",
+    "empty": "Selecciona al menos una acción para incluir texto personalizado.",
+    "skip": "Omitir el texto personalizado en esta exportación"
   }
 }

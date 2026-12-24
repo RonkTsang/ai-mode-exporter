@@ -46,5 +46,29 @@
     "title": "AI Mode 對話",
     "savePdf": "列印 / 另存為 PDF",
     "unavailable": "此 PDF 預覽無法使用，請重新匯出對話。"
+  },
+  "settings": {
+    "title": "設定",
+    "back": "返回",
+    "close": "關閉",
+    "section": "自訂文字",
+    "description": "在所選對話前後加入文字。變更會儲存在此裝置上。",
+    "before": "對話之前",
+    "after": "對話之後",
+    "applyTo": "在哪些操作中包含自訂文字",
+    "transfer": "在 Gemini 或 ChatGPT 中繼續",
+    "markdown": "下載 Markdown",
+    "copy": "複製到剪貼簿",
+    "pdf": "PDF",
+    "saved": "已儲存",
+    "saving": "正在儲存…",
+    "error": "無法儲存變更，請重試。",
+    "loadError": "無法載入設定。",
+    "retry": "重試",
+    "reset": "還原預設值",
+    "confirmReset": "清除自訂文字並還原預設值？",
+    "confirm": "清除並重設",
+    "empty": "請選擇至少一項操作以包含自訂文字。",
+    "skip": "本次匯出略過自訂文字"
   }
 }
