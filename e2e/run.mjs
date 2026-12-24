@@ -164,6 +164,65 @@ async function check(page, labels, baseline, printUrl, report, offline) {
   report.step = 'pdf.render'
   await preview.locator('html[data-print-requested="yes"]').waitFor({ state: 'attached', timeout: 12000 })
   assert((await preview.pdf()).toString('ascii', 0, 5) === '%PDF-')
+  if (!offline || turns.length < 2) return
+
+  report.step = 'settings'
+  await preview.close()
+  const settings = await page.context().serviceWorkers()[0].evaluate(() =>
+    Object.fromEntries(['title', 'back', 'before', 'saved', 'skip', 'reset', 'confirm']
+      .map(key => [key, chrome.i18n.getMessage('settings_' + key)])))
+  const first = dialog.getByRole('checkbox', { name: turns[0].question, exact: true })
+  await dialog.getByText(turns[0].question, { exact: true }).click()
+  assert.equal(await first.isChecked(), false)
+  await page.setViewportSize({ width: 900, height: 540 })
+  const list = dialog.locator('.chakra-dialog__body').first()
+  const offset = await list.evaluate(node => {
+    node.scrollTop = 60
+    return node.scrollTop
+  })
+  assert(offset > 0)
+  await button(settings.title).click()
+  await dialog.getByText(settings.before, { exact: true }).click()
+  await dialog.getByRole('textbox').fill('Continue this thread')
+  await dialog.getByText(settings.saved, { exact: true }).waitFor()
+  await page.keyboard.press('Escape')
+  await button(labels.continueIn).waitFor()
+  assert.equal(await first.isChecked(), false)
+  assert.equal(await expand.count(), 0)
+  assert.equal(await list.evaluate(node => node.scrollTop), offset)
+
+  report.step = 'settings.popup'
+  const popup = await page.context().newPage()
+  await popup.goto(new URL('popup.html', printUrl).href)
+  const popupButton = name => popup.getByRole('button', { name, exact: true })
+  await popup.getByRole('textbox').fill('Keep this question')
+  await popupButton(settings.title).click()
+  const prompt = popup.getByRole('textbox')
+  assert.equal(await prompt.inputValue(), 'Continue this thread')
+  await prompt.fill('Read this thread')
+  await popup.getByText(settings.saved, { exact: true }).waitFor()
+  await popupButton(settings.back).click()
+  assert.equal(await popup.getByRole('textbox').inputValue(), 'Keep this question')
+  await popup.close()
+  report.step = 'settings.markdown'
+
+  async function downloadText() {
+    const [download] = await Promise.all([page.waitForEvent('download'), save(labels.markdown)])
+    return readFile(await download.path(), 'utf8')
+  }
+  const custom = await downloadText()
+  assert(custom.startsWith('Read this thread\n\n# '))
+  assert(!custom.includes('## Turn 1\n'))
+  await dialog.getByText(settings.skip, { exact: true }).click()
+  assert.equal(await downloadText(), custom.slice('Read this thread\n\n'.length))
+  await button(settings.title).click()
+  await button(settings.reset).click()
+  await button(settings.confirm).click()
+  await dialog.getByText(settings.saved, { exact: true }).waitFor()
+  assert.equal(await dialog.getByRole('textbox').count(), 0)
+  await button(settings.back).click()
+  assert.equal(await dialog.getByText(settings.skip, { exact: true }).count(), 0)
+  assert.equal(await first.isChecked(), false)
 }
 
 async function setup(report) {
