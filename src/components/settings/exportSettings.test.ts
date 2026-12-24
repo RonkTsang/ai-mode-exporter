@@ -1,0 +1,25 @@
+import { expect, it } from 'vitest'
+import { customize, defaults, readSettings } from './exportSettings'
+
+const transcript = '# Example\n'
+const configured = { ...defaults, before: 'Start', after: 'End', beforeEnabled: true, afterEnabled: true }
+
+it('keeps existing exports unchanged until enabled', () => {
+  expect(customize(transcript, 'markdown', defaults)).toBe(transcript)
+  expect(customize(transcript, 'transfer', { ...configured, beforeEnabled: false, afterEnabled: false })).toBe(transcript)
+})
+
+it.each(['transfer', 'markdown', 'pdf', 'copy'] as const)('respects the %s destination', action => {
+  expect(customize(transcript, action, { ...configured, [action]: false })).toBe(transcript)
+  expect(customize(transcript, action, { ...configured, [action]: true })).toBe('Start\n\n# Example\n\nEnd\n')
+})
+
+it('preserves Markdown indentation and ignores blank fields', () => {
+  expect(customize(transcript, 'markdown', { ...configured, before: '    code\n', after: '  ' })).toBe('    code\n\n# Example\n')
+  expect(customize(transcript, 'transfer', { ...configured, beforeEnabled: false })).toBe('# Example\n\nEnd\n')
+})
+
+it('accepts only correctly typed preferences and defaults to Markdown and transfer', () => {
+  expect(readSettings({ 'export.before': 'Hi', 'export.copy': 'true', 'export.after': 2 })).toEqual({ ...defaults, before: 'Hi' })
+  expect(defaults).toMatchObject({ copy: false, pdf: false, transfer: true, markdown: true })
+})
