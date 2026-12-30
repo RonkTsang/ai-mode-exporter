@@ -21,6 +21,10 @@ const pageImages = new Map([
     path: '/images/export-pdf.webp',
     alt: 'Local AI Mode Exporter preview with the Print / Save as PDF button',
   }],
+  ['blog/add-custom-text-to-google-ai-mode-exports', {
+    path: '/images/custom-text-settings.webp',
+    alt: 'AI Mode Exporter Settings panel showing Before conversation, After conversation, and Export actions options',
+  }],
 ]);
 
 export const onRequest = defineRouteMiddleware(({ locals, site, url }) => {
