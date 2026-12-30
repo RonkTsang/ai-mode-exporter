@@ -53,7 +53,7 @@ function validate({ url, turns, markdownIncludes, markdownExcludes }) {
   }
 }
 
-async function check(page, labels, baseline, printUrl, report, offline) {
+async function check(page, worker, labels, baseline, printUrl, report, offline) {
   const { turns } = baseline
   const host = page.locator('[data-ampk-ui="continue"]')
   const dialog = host.getByRole('dialog')
@@ -66,6 +66,47 @@ async function check(page, labels, baseline, printUrl, report, offline) {
   const expand = dialog.getByRole('button', { name: labels.expandAnswer, exact: true })
   report.actualTurns = await expand.count()
   assert.equal(report.actualTurns, turns.length)
+  const settings = offline && turns.length >= 2 ? await worker.evaluate(() =>
+    Object.fromEntries(['title', 'back', 'before', 'after', 'beforePlaceholder', 'afterPlaceholder', 'applyTo', 'markdown', 'pdf', 'empty', 'skip', 'reset', 'confirm']
+      .map(key => [key, chrome.i18n.getMessage('settings_' + key)]))) : null
+  async function waitForStored(expected) {
+    const deadline = Date.now() + 5000
+    while (Date.now() < deadline) {
+      const stored = await worker.evaluate(keys => chrome.storage.local.get(keys), Object.keys(expected))
+      if (Object.entries(expected).every(([key, value]) => stored[key] === value)) return
+      await new Promise(resolve => setTimeout(resolve, 25))
+    }
+    assert.deepEqual(await worker.evaluate(keys => chrome.storage.local.get(keys), Object.keys(expected)), expected)
+  }
+  let collapsedBounds
+  if (settings) {
+    report.step = 'settings.collapsed'
+    collapsedBounds = await dialog.boundingBox()
+    assert(collapsedBounds.height >= 560, `Short conversation height: ${collapsedBounds.height}px`)
+    const original = page.viewportSize()
+    async function checkSmallScreens(footerAction, headerAction) {
+      for (const [width, height, margin] of [[900, 600, 24], [640, 480, 16], [844, 260, 24], [375, 450, 0]]) {
+        await page.setViewportSize({ width, height })
+        const box = await dialog.boundingBox()
+        assert.equal(box.height, height - 2 * margin)
+        assert.equal(box.y, margin)
+        assert(box.x >= 0 && box.x + box.width <= width)
+        if (height === 260) {
+          await button(footerAction).click({ trial: true })
+          await button(headerAction).click({ trial: true })
+        }
+      }
+      await page.setViewportSize(original)
+      assert.deepEqual(await dialog.boundingBox(), collapsedBounds)
+    }
+    await checkSmallScreens(labels.continueIn, settings.title)
+    await button(settings.title).click()
+    await button(settings.back).waitFor()
+    await checkSmallScreens(settings.reset, settings.back)
+    assert.deepEqual(await dialog.boundingBox(), collapsedBounds)
+    await button(settings.back).click()
+    assert.deepEqual(await dialog.boundingBox(), collapsedBounds)
+  }
   let images = 0
   report.previewImages = []
   for (const [index, turn] of turns.entries()) {
@@ -164,16 +205,47 @@ async function check(page, labels, baseline, printUrl, report, offline) {
   report.step = 'pdf.render'
   await preview.locator('html[data-print-requested="yes"]').waitFor({ state: 'attached', timeout: 12000 })
   assert((await preview.pdf()).toString('ascii', 0, 5) === '%PDF-')
-  if (!offline || turns.length < 2) return
+  if (!settings) return
 
   report.step = 'settings'
   await preview.close()
-  const settings = await page.context().serviceWorkers()[0].evaluate(() =>
-    Object.fromEntries(['title', 'back', 'before', 'saved', 'skip', 'reset', 'confirm']
-      .map(key => [key, chrome.i18n.getMessage('settings_' + key)])))
   const first = dialog.getByRole('checkbox', { name: turns[0].question, exact: true })
   await dialog.getByText(turns[0].question, { exact: true }).click()
   assert.equal(await first.isChecked(), false)
+  const bounds = await dialog.boundingBox()
+  report.dialogHeights = { collapsed: collapsedBounds.height, expanded: bounds.height }
+  const maxHeight = await dialog.evaluate(node => parseFloat(getComputedStyle(node).maxHeight))
+  if (turns.some(turn => turn.images) && collapsedBounds.height < maxHeight) {
+    assert(bounds.height > collapsedBounds.height, `Expected expanded answers to grow the dialog from ${collapsedBounds.height}px, got ${bounds.height}px`)
+  }
+  await button(settings.title).click()
+  assert.deepEqual(await dialog.boundingBox(), bounds)
+  await dialog.getByText(settings.applyTo, { exact: true }).waitFor()
+  assert.equal(await dialog.getByRole('checkbox', { checked: true }).count(), 4)
+  assert((await dialog.locator('.chakra-dialog__header').boundingBox()).height <= 52)
+  for (const [label, visible] of [[settings.before, true], [settings.after, true], [settings.after, false], [settings.before, false]]) {
+    await dialog.getByText(label, { exact: true }).click()
+    const field = dialog.getByRole('textbox', { name: label })
+    await field.waitFor({ state: visible ? 'visible' : 'hidden' })
+    if (visible) {
+      assert.equal(await field.inputValue(), '')
+      assert.equal(await field.getAttribute('placeholder'), label === settings.before ? settings.beforePlaceholder : settings.afterPlaceholder)
+    }
+    assert.deepEqual(await dialog.boundingBox(), bounds)
+    if (label === settings.after && visible) {
+      const original = page.viewportSize()
+      await page.setViewportSize({ width: 844, height: 260 })
+      const shortBox = await dialog.boundingBox()
+      assert.equal(shortBox.height, 260 - 48)
+      assert.equal(shortBox.y, 24)
+      await button(settings.reset).click({ trial: true })
+      await button(settings.back).click({ trial: true })
+      await page.setViewportSize(original)
+      assert.deepEqual(await dialog.boundingBox(), bounds)
+    }
+  }
+  await button(settings.back).click()
+  assert.deepEqual(await dialog.boundingBox(), bounds)
   await page.setViewportSize({ width: 900, height: 540 })
   const list = dialog.locator('.chakra-dialog__body').first()
   const offset = await list.evaluate(node => {
@@ -184,7 +256,7 @@ async function check(page, labels, baseline, printUrl, report, offline) {
   await button(settings.title).click()
   await dialog.getByText(settings.before, { exact: true }).click()
   await dialog.getByRole('textbox').fill('Continue this thread')
-  await dialog.getByText(settings.saved, { exact: true }).waitFor()
+  await waitForStored({ 'export.beforeEnabled': true, 'export.before': 'Continue this thread' })
   await page.keyboard.press('Escape')
   await button(labels.continueIn).waitFor()
   assert.equal(await first.isChecked(), false)
@@ -200,7 +272,13 @@ async function check(page, labels, baseline, printUrl, report, offline) {
   const prompt = popup.getByRole('textbox')
   assert.equal(await prompt.inputValue(), 'Continue this thread')
   await prompt.fill('Read this thread')
-  await popup.getByText(settings.saved, { exact: true }).waitFor()
+  await waitForStored({ 'export.before': 'Read this thread' })
+  await popup.getByText(settings.after, { exact: true }).click()
+  await popup.getByRole('textbox', { name: settings.after }).fill('After note')
+  await waitForStored({ 'export.afterEnabled': true, 'export.after': 'After note' })
+  assert((await popup.locator('main').boundingBox()).height <= 600)
+  await popup.getByText(settings.pdf, { exact: true }).click({ trial: true })
+  await popupButton(settings.reset).click({ trial: true })
   await popupButton(settings.back).click()
   assert.equal(await popup.getByRole('textbox').inputValue(), 'Keep this question')
   await popup.close()
@@ -212,14 +290,35 @@ async function check(page, labels, baseline, printUrl, report, offline) {
   }
   const custom = await downloadText()
   assert(custom.startsWith('Read this thread\n\n# '))
+  assert(custom.endsWith('\nAfter note\n'))
   assert(!custom.includes('## Turn 1\n'))
   await dialog.getByText(settings.skip, { exact: true }).click()
-  assert.equal(await downloadText(), custom.slice('Read this thread\n\n'.length))
+  const skipped = await downloadText()
+  assert.equal(skipped, custom.slice('Read this thread\n\n'.length, -'\nAfter note\n'.length))
+  await dialog.getByText(settings.skip, { exact: true }).click()
+  await button(settings.title).click()
+  await dialog.getByText(settings.markdown, { exact: true }).click()
+  await waitForStored({ 'export.markdown': false })
+  await button(settings.back).click()
+  assert.equal(await downloadText(), skipped)
+  const [pdfPreview] = await Promise.all([
+    page.context().waitForEvent('page', async tab => {
+      return tab.waitForURL(url => url.href.split('#')[0] === printUrl, { waitUntil: 'commit' })
+        .then(() => true, () => false)
+    }),
+    save(labels.pdf),
+  ])
+  const pdfArticle = pdfPreview.locator('article')
+  await pdfArticle.waitFor()
+  const pdfText = await pdfArticle.innerText()
+  assert(pdfText.includes('Read this thread') && pdfText.includes('After note'))
+  await pdfPreview.close()
   await button(settings.title).click()
   await button(settings.reset).click()
   await button(settings.confirm).click()
-  await dialog.getByText(settings.saved, { exact: true }).waitFor()
+  await waitForStored({ 'export.beforeEnabled': false, 'export.before': '', 'export.afterEnabled': false, 'export.after': '', 'export.markdown': true })
   assert.equal(await dialog.getByRole('textbox').count(), 0)
+  assert.equal(await dialog.getByRole('checkbox', { checked: true }).count(), 4)
   await button(settings.back).click()
   assert.equal(await dialog.getByText(settings.skip, { exact: true }).count(), 0)
   assert.equal(await first.isChecked(), false)
@@ -345,7 +444,7 @@ async function runBrowserCase(mode, fixture) {
     // Keep the DOM immediately before the first extension action in memory.
     // Only persist it when this run fails, even if the page later changes.
     if (!offline) beforeCheck = await capturePage(page, baseline)
-    await check(page, labels, baseline, printUrl, report, offline)
+    await check(page, worker, labels, baseline, printUrl, report, offline)
     report.status = 'passed'
     report.step = 'complete'
   } catch (error) {

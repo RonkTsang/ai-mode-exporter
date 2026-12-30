@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Box, Button, Checkbox, Collapsible, Dialog, Flex, Image, Link, Menu, Portal, Stack, Text } from '@chakra-ui/react'
+import { Box, Button, Checkbox, Collapsible, Dialog, Flex, IconButton, Image, Link, Menu, Portal, Stack, Text } from '@chakra-ui/react'
 import { browser } from 'wxt/browser'
 import { i18n } from '#i18n'
 import { AI_MODE_PRINT_MESSAGE, readAiModePrintImageSources } from '@/common/aiModePrint'
 import { aiModeTargetIds, aiModeTargets, type AiModeTarget } from '@/common/aiModeTargets'
 import { AI_MODE_POPUP_OPEN_EVENT, AI_MODE_TRANSFER_MESSAGE, getAiModeAttachmentFilename } from '@/common/aiModeTransfer'
 import { featureRequestUrl, getSupportUrl } from '@/common/supportLinks'
-import { Settings, SettingsButton } from '@/components/settings/Settings'
+import { Settings, SettingsBackButton, SettingsButton } from '@/components/settings/Settings'
 import { useSettings } from '@/components/settings/useSettings'
 import { customize, hasCustomText, type ExportAction } from '@/components/settings/exportSettings'
 import { AnswerPreview } from './AnswerPreview'
@@ -65,7 +65,8 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
   const dialogContent = useRef<HTMLDivElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
-  const [showSettings, setShowSettings] = useState(false)
+  const [settingsHeight, setSettingsHeight] = useState<number>()
+  const showSettings = settingsHeight !== undefined
   const [skip, setSkip] = useState(false)
   const settings = useSettings(open)
   const [conversation, setConversation] = useState<AiModeConversation>({ title: '', turns: [], hasUnreadableTurns: false })
@@ -79,7 +80,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
 
   function openPreview() {
     const current = readAiModeConversation(main)
-    setShowSettings(false)
+    setSettingsHeight(undefined)
     setSkip(false)
     setConversation(current)
     setSelection(new Set(current.turns.map(turn => turn.number)))
@@ -236,7 +237,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
           onEscapeKeyDown={event => {
             if (!showSettings) return
             event.preventDefault()
-            setShowSettings(false)
+            setSettingsHeight(undefined)
           }}
           scrollBehavior="inside"
           size={{ base: 'full', sm: 'lg' }}
@@ -248,24 +249,47 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
           <Dialog.Positioner zIndex="2147483001" px={{ sm: '4', md: '6' }}>
             <Dialog.Content
               ref={dialogContent}
-              minH={{ base: '100dvh', sm: '0' }}
-              maxH={{ base: '100dvh', sm: 'calc(100dvh - 2rem)', md: 'calc(100dvh - 3rem)' }}
+              style={{ height: settingsHeight }}
+              minH={{ base: '100dvh', sm: 'min(35rem, var(--dialog-limit))' }}
+              maxH="var(--dialog-limit)"
+              css={{
+                '--dialog-limit': { base: '100dvh', sm: 'calc(100dvh - 2rem)', md: 'calc(100dvh - 3rem)' },
+                '@media (max-height: 24rem)': {
+                  overflowY: 'auto',
+                  overscrollBehavior: 'contain',
+                  '& > .chakra-dialog__header, & > .chakra-dialog__footer': { py: '2' },
+                  '& > .chakra-dialog__body': { flex: 'none', overflow: 'visible' },
+                },
+              }}
               rounded={{ base: 'none', sm: 'xl' }}
               pointerEvents="auto"
               _motionReduce={{ animation: 'none' }}
             >
-              <Dialog.Header flexDirection="column" gap="2" px={{ base: '4', md: '8' }} pt={{ base: '5', md: '7' }} pb={{ base: '4', md: '5' }}>
+              <Dialog.Header
+                flexDirection="column"
+                gap="2"
+                px={{ base: '4', md: '8' }}
+                pt={showSettings ? '1.5' : { base: '5', md: '7' }}
+                pb={showSettings ? '1.5' : { base: '4', md: '5' }}
+                borderBottomWidth={showSettings ? '1px' : '0'}
+              >
                 <Flex align="center" gap="2">
                   {showSettings && (
-                    <Button variant="ghost" size="sm" autoFocus aria-label={i18n.t('settings.back')} onClick={() => setShowSettings(false)}>←</Button>
+                    <SettingsBackButton onClick={() => setSettingsHeight(undefined)} />
                   )}
-                  <Dialog.Title flex="1" textStyle={{ base: 'xl', md: '2xl' }}>
+                  <Dialog.Title flex="1" textStyle={showSettings ? 'sm' : { base: 'xl', md: '2xl' }} fontWeight="semibold">
                     {showSettings ? i18n.t('settings.title') : title}
                   </Dialog.Title>
                   {showSettings ? (
-                    <Button variant="ghost" size="sm" aria-label={i18n.t('settings.close')} onClick={() => setOpen(false)}>✕</Button>
+                    <IconButton variant="ghost" size="sm" css={{ '& svg': { boxSize: '5' } }} me="-2" aria-label={i18n.t('settings.close')} onClick={() => setOpen(false)}>
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                      </svg>
+                    </IconButton>
                   ) : (
-                    <SettingsButton disabled={busy} onClick={() => setShowSettings(true)} />
+                    <SettingsButton disabled={busy} onClick={() => {
+                      setSettingsHeight(dialogContent.current?.getBoundingClientRect().height)
+                    }} />
                   )}
                 </Flex>
                 {!showSettings && showConversationTitle && (
@@ -273,7 +297,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
                 )}
               </Dialog.Header>
               {showSettings && (
-                <Dialog.Body minH="0" px={{ base: '4', md: '8' }} pt="0" overscrollBehaviorY="contain">
+                <Dialog.Body minH="0" display="flex" p="0" css={{ '--settings-gutter': { base: '1rem', md: '2rem' } }}>
                   <Settings {...settings} />
                 </Dialog.Body>
               )}
