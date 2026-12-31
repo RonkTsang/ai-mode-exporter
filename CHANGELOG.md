@@ -1,3 +1,18 @@
+# [1.1.0](https://github.com/RonkTsang/ai-mode-exporter/compare/v1.0.2...v1.1.0) (2026-12-31)
+
+
+### Bug Fixes
+
+* **website:** add previews block to wrangler config for preview builds ([24bd572](https://github.com/RonkTsang/ai-mode-exporter/commit/24bd57289fd5e141c7e414b5692760e8a037f0df))
+
+
+### Features
+
+* customize transcripts by export action ([96a2e48](https://github.com/RonkTsang/ai-mode-exporter/commit/96a2e48d47a4c741eeebd48f400b123d48f23697))
+* edit export settings without losing conversation or popup state ([0fab4aa](https://github.com/RonkTsang/ai-mode-exporter/commit/0fab4aaa108d9a4cd07b101d24af2c75caff4c3d))
+* **settings:** refine custom text settings UI and defaults ([b06000e](https://github.com/RonkTsang/ai-mode-exporter/commit/b06000e6e890e39c099ccd4859cea6d3c506cda3))
+* share local export preferences across extension views ([a3f908b](https://github.com/RonkTsang/ai-mode-exporter/commit/a3f908b99c637ff9615b520d172954efd3556f5a))
+
 ## [1.0.2](https://github.com/RonkTsang/ai-mode-exporter/compare/v1.0.1...v1.0.2) (2026-11-28)
 
 
