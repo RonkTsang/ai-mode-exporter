@@ -7,7 +7,7 @@ AI Mode Exporter übernimmt ausgewählte Fragen und Antworten aus Google AI Mode
 
 ## Ausgewählte Fragen und Antworten an ChatGPT übertragen
 
-1. [Installiere AI Mode Exporter in Chrome](/de/guide/install-and-troubleshoot/), öffne dann [Google AI Mode](https://www.google.com/search?udm=50) und warte, bis die Antwort fertig ist.
+1. [Installiere AI Mode Exporter aus dem Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), öffne dann [Google AI Mode](https://www.google.com/search?udm=50) und warte, bis die Antwort fertig ist.
 2. Klicke über dem AI-Mode-Eingabefeld auf **Weiter mit…**. Wähle die gewünschten Fragen und Antworten aus und wähle im Menü **Weiter mit** den Eintrag **ChatGPT**.
 3. Warte, bis der neue ChatGPT-Entwurf den übernommenen Kontext anzeigt. Bei längeren Texten kann ChatGPT daraus einen Textanhang erstellen.
 4. Ergänze deine Anfrage, etwa „Mach daraus eine Checkliste und markiere die Angaben, die ich noch prüfen muss.“ Prüfe den Entwurf vor dem Senden.

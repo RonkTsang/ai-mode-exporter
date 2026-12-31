@@ -8,7 +8,7 @@ import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 AI Mode Exporter 可以幫你在 Google 搜尋 AI 模式中完成三件事：將選取的問答**帶到 Gemini 或 ChatGPT 繼續對話**、將其**儲存或複製為 Markdown / PDF**，以及隨時**從 Chrome 工具列發起新的 AI 模式搜尋**。
 
 :::note[開始之前]
-- **安裝擴充功能**：如果尚未安裝，請先在桌面版 Chrome 中[從原始碼安裝 AI Mode Exporter](/zh-tw/guide/install-and-troubleshoot/#從原始碼安裝)。
+- **安裝擴充功能**：在桌面版 Chrome 中從 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)安裝（或參閱[安裝指南](/zh-tw/guide/install-and-troubleshoot/)）。
 - **提前登入**：如果打算將對話帶到 [Gemini](https://gemini.google.com/) 或 [ChatGPT](https://chatgpt.com/)，建議先在瀏覽器中登入對應帳號。
 :::
 
@@ -73,12 +73,24 @@ Google 偶爾會調整 AI 模式的頁面版面，可能導致頁面內的按鈕
 
 ![在 Google AI 模式頁面開啟 AI Mode Exporter 彈出視窗，並顯示繼續這段對話按鈕](/images/toolbar-popup-continue.webp)
 
+## 透過設定自訂匯出內容
+
+你可以在每次匯出對話的前面或後面，自動加入可重複使用的**自訂文字**——例如給 Gemini 或 ChatGPT 的接續提示詞、用於 Obsidian 或 Notion 的 Markdown frontmatter，或是 PDF 報告的免責聲明。從對話視窗或 Chrome 工具列彈出視窗右上角開啟**設定**，選擇要套用文字的**匯出操作**；如果單次匯出不想附帶這些內容，也可以直接略過，不會影響已儲存的設定。
+
+![顯示自訂文字與匯出操作選項的 AI Mode Exporter 設定面板](/images/custom-text-settings.webp)
+
+<LinkCard
+  title="如何在 Google AI 模式匯出中加入自訂文字"
+  description="了解兩個設定入口、完整設定選項、單次略過方式，以及可直接套用的實用範例。"
+  href="/zh-tw/blog/add-custom-text-to-google-ai-mode-exports/"
+/>
+
 ## 下一步
 
 <CardGrid>
   <LinkCard
     title="逐步教學"
-    description="查看 Gemini、ChatGPT、Markdown、PDF 匯出與工具列搜尋的詳細指南。"
+    description="查看 Gemini、ChatGPT、Markdown、PDF 匯出、工具列搜尋與自訂文字設定的詳細指南。"
     href="/zh-tw/blog/"
   />
   <LinkCard

@@ -1,0 +1,20 @@
+{
+  "url": "https://www.google.com/search?udm=50&q=split-turn",
+  "turns": [
+    {
+      "question": "Show a puffin photo",
+      "answer": "Puffins are seabirds.",
+      "images": 1,
+      "galleryImages": 1,
+      "table": true,
+      "tableCells": ["Atlantic puffin"],
+      "previewSources": ["https://example.com/puffin.jpg"]
+    },
+    {
+      "question": "What do they eat?",
+      "answer": "They eat small fish."
+    }
+  ],
+  "markdownIncludes": ["![Puffin](https://example.com/puffin.jpg)"],
+  "markdownExcludes": ["Related results"]
+}

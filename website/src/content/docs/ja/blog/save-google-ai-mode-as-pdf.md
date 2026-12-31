@@ -5,7 +5,7 @@ description: AI Mode Exporter のローカル印刷プレビューを使い、Go
 
 AI Mode Exporter の PDF プレビューでは、選択した質問と回答を読みやすいドキュメントとして保存または印刷できます。
 
-まだの場合は、[Chrome に AI Mode Exporter をインストール](/ja/guide/install-and-troubleshoot/)してください。
+まだの場合は、[Chrome ウェブストアから AI Mode Exporter をインストール](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)してください。
 
 ## 質問と回答を選択する
 

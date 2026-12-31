@@ -1,7 +1,13 @@
 ---
 title: Installation and troubleshooting
-description: Install AI Mode Exporter from source and troubleshoot a missing Continue button or an empty Gemini or ChatGPT draft.
+description: Install AI Mode Exporter from the Chrome Web Store or from source, and troubleshoot a missing Continue button or empty draft.
 ---
+
+## Install from the Chrome Web Store
+
+1. Open [AI Mode Exporter on the Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) in desktop Chrome.
+2. Click **Add to Chrome**, then confirm the installation.
+3. Reload any Google AI Mode tab you already have open.
 
 ## Install from source
 

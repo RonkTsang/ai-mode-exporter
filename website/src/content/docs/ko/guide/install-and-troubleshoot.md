@@ -1,7 +1,13 @@
 ---
 title: 설치 및 문제 해결
-description: 소스에서 AI Mode Exporter를 설치하고 계속 버튼이 보이지 않거나 Gemini 또는 ChatGPT 초안이 비어 있는 문제를 해결하세요.
+description: Chrome 웹 스토어나 소스에서 AI Mode Exporter를 설치하고 버튼 누락 및 빈 초안 문제를 해결하세요.
 ---
+
+## Chrome 웹 스토어에서 설치
+
+1. 데스크톱 Chrome에서 [Chrome 웹 스토어의 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) 페이지를 엽니다.
+2. **Chrome에 추가**를 클릭하고 설치를 확인합니다.
+3. 이미 열려 있는 Google AI 모드 탭이 있다면 새로고침합니다.
 
 ## 소스에서 설치
 

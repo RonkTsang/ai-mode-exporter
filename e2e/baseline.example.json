@@ -1,0 +1,7 @@
+{
+  "url": "https://www.google.com/search?udm=50&q=fixture",
+  "turns": [
+    { "question": "Show planets", "answer": "Mars has two moons.", "images": 2, "galleryImages": 1, "links": 1 },
+    { "question": "Compare moons", "answer": "Phobos is larger.", "table": true, "tableCells": ["Phobos"], "orderedItems": 2, "bold": "Phobos", "map": true, "images": 1 }
+  ]
+}

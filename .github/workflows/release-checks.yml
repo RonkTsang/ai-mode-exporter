@@ -31,4 +31,6 @@ jobs:
       - run: pnpm check:i18n
       - run: pnpm test:run
       - run: pnpm build
+      - run: pnpm exec playwright-core install --with-deps --no-shell chromium
+      - run: pnpm e2e
       - run: pnpm build:firefox

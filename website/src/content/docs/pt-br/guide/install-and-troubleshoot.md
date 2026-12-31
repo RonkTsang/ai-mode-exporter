@@ -1,7 +1,13 @@
 ---
 title: Instalação e solução de problemas
-description: Instale o AI Mode Exporter a partir do código-fonte e resolva problemas com o botão Continuar ou rascunhos vazios no Gemini ou no ChatGPT.
+description: Instale o AI Mode Exporter pela Chrome Web Store ou pelo código-fonte e resolva problemas com o botão Continuar ou rascunhos vazios.
 ---
+
+## Instalar pela Chrome Web Store
+
+1. Abra o [AI Mode Exporter na Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) no Chrome para computador.
+2. Clique em **Usar no Chrome** e confirme a instalação.
+3. Recarregue qualquer guia do Modo IA do Google que já esteja aberta.
 
 ## Instalar a partir do código-fonte
 

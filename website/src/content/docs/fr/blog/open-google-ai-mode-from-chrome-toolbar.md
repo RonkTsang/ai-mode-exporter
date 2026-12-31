@@ -9,7 +9,7 @@ AI Mode Exporter ajoute un champ de recherche rapide à votre barre d’outils C
 
 Par défaut, Chrome masque les extensions nouvellement installées dans le menu **Extensions**. Épingler AI Mode Exporter vous permet d’y accéder en un seul clic :
 
-1. [Installez AI Mode Exporter dans Chrome sur ordinateur](/fr/guide/install-and-troubleshoot/) si ce n’est pas déjà fait.
+1. [Installez AI Mode Exporter depuis le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) si ce n’est pas déjà fait.
 2. Cliquez sur l’icône **Extensions** de Chrome (la pièce de puzzle) dans le coin supérieur droit de la barre d’outils.
 3. Cliquez sur l’icône d’épingle à côté d’**AI Mode Exporter** pour que son icône reste visible dans votre barre d’outils.
 

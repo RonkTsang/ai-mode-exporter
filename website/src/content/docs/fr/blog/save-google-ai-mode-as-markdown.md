@@ -5,7 +5,7 @@ description: Téléchargez un fichier Markdown contenant une sélection de quest
 
 Enregistrez une sélection Google AI Mode au format Markdown pour la relire, la modifier ou la réutiliser dans un éditeur de texte.
 
-[Installez AI Mode Exporter dans Chrome](/fr/guide/install-and-troubleshoot/) si l’extension n’est pas encore installée.
+[Installez AI Mode Exporter depuis le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) si l’extension n’est pas encore installée.
 
 ## Sélectionner les questions et réponses
 

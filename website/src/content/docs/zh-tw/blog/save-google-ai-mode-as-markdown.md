@@ -5,7 +5,7 @@ description: 使用 AI Mode Exporter，將 Google AI 模式中選取的問題與
 
 將 Google AI 模式中選取的內容另存為 Markdown，方便日後閱讀、編輯或在文字編輯器中使用。
 
-如果尚未安裝，請先[在 Chrome 安裝 AI Mode Exporter](/zh-tw/guide/install-and-troubleshoot/)。
+如果尚未安裝，請先[從 Chrome 線上應用程式商店安裝 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)。
 
 ## 選取問題與回答
 

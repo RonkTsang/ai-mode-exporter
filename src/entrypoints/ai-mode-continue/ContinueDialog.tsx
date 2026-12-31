@@ -1,11 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Box, Button, Checkbox, Collapsible, Dialog, Flex, Image, Link, Menu, Portal, Stack, Text } from '@chakra-ui/react'
+import { Box, Button, Checkbox, Collapsible, Dialog, Flex, IconButton, Image, Link, Menu, Portal, Stack, Text } from '@chakra-ui/react'
 import { browser } from 'wxt/browser'
 import { i18n } from '#i18n'
 import { AI_MODE_PRINT_MESSAGE, readAiModePrintImageSources } from '@/common/aiModePrint'
 import { aiModeTargetIds, aiModeTargets, type AiModeTarget } from '@/common/aiModeTargets'
 import { AI_MODE_POPUP_OPEN_EVENT, AI_MODE_TRANSFER_MESSAGE, getAiModeAttachmentFilename } from '@/common/aiModeTransfer'
 import { featureRequestUrl, getSupportUrl } from '@/common/supportLinks'
+import { Settings, SettingsBackButton, SettingsButton } from '@/components/settings/Settings'
+import { useSettings } from '@/components/settings/useSettings'
+import { customize, hasCustomText, type ExportAction } from '@/components/settings/exportSettings'
 import { AnswerPreview } from './AnswerPreview'
 import { formatAiModeTranscript, readAiModeConversation, type AiModeConversation, type AiModeTurn } from './dom'
 import chatgptLogo from './logos/chatgpt.png?inline'
@@ -62,6 +65,10 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
   const dialogContent = useRef<HTMLDivElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
+  const [settingsHeight, setSettingsHeight] = useState<number>()
+  const showSettings = settingsHeight !== undefined
+  const [skip, setSkip] = useState(false)
+  const settings = useSettings(open)
   const [conversation, setConversation] = useState<AiModeConversation>({ title: '', turns: [], hasUnreadableTurns: false })
   const [selection, setSelection] = useState<Set<number>>(new Set())
   const [busy, setBusy] = useState(false)
@@ -73,6 +80,8 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
 
   function openPreview() {
     const current = readAiModeConversation(main)
+    setSettingsHeight(undefined)
+    setSkip(false)
     setConversation(current)
     setSelection(new Set(current.turns.map(turn => turn.number)))
     setFeedback(null)
@@ -99,14 +108,16 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
     })
   }
 
-  function selectedTranscript(): string | null {
-    if (busy) return null
-    const selected = turns.filter(turn => selection.has(turn.number))
-    return selected.length ? formatAiModeTranscript({ title: conversationTitle, turns: selected }) : null
+  const selected = turns.filter(turn => selection.has(turn.number))
+
+  function selectedTranscript(action: ExportAction): string | null {
+    if (busy || !selected.length) return null
+    const text = formatAiModeTranscript({ title: conversationTitle, turns: selected })
+    return skip ? text : customize(text, action, settings.values)
   }
 
   async function copyTranscript() {
-    const text = selectedTranscript()
+    const text = selectedTranscript('copy')
     if (!text) return
 
     setFeedback(null)
@@ -119,7 +130,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
   }
 
   function saveMarkdown() {
-    const text = selectedTranscript()
+    const text = selectedTranscript('markdown')
     if (!text) return
 
     setFeedback(null)
@@ -137,10 +148,8 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
   }
 
   async function openPdfPreview() {
-    if (busy) return
-    const selected = turns.filter(turn => selection.has(turn.number))
-    if (!selected.length) return
-    const text = formatAiModeTranscript({ title: conversationTitle, turns: selected })
+    const text = selectedTranscript('pdf')
+    if (!text) return
     const imageSources = readAiModePrintImageSources(selected.flatMap(turn => [...turn.previewImageSources ?? []]))
 
     setBusy(true)
@@ -156,7 +165,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
   }
 
   async function continueIn(target: AiModeTarget) {
-    const text = selectedTranscript()
+    const text = selectedTranscript('transfer')
     if (!text) return
 
     setBusy(true)
@@ -225,6 +234,11 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
           finalFocusEl={() => trigger.current}
           closeOnInteractOutside={!busy}
           closeOnEscape={!busy}
+          onEscapeKeyDown={event => {
+            if (!showSettings) return
+            event.preventDefault()
+            setSettingsHeight(undefined)
+          }}
           scrollBehavior="inside"
           size={{ base: 'full', sm: 'lg' }}
           placement="center"
@@ -235,19 +249,60 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
           <Dialog.Positioner zIndex="2147483001" px={{ sm: '4', md: '6' }}>
             <Dialog.Content
               ref={dialogContent}
-              minH={{ base: '100dvh', sm: '0' }}
-              maxH={{ base: '100dvh', sm: 'calc(100dvh - 2rem)', md: 'calc(100dvh - 3rem)' }}
+              style={{ height: settingsHeight }}
+              minH={{ base: '100dvh', sm: 'min(35rem, var(--dialog-limit))' }}
+              maxH="var(--dialog-limit)"
+              css={{
+                '--dialog-limit': { base: '100dvh', sm: 'calc(100dvh - 2rem)', md: 'calc(100dvh - 3rem)' },
+                '@media (max-height: 24rem)': {
+                  overflowY: 'auto',
+                  overscrollBehavior: 'contain',
+                  '& > .chakra-dialog__header, & > .chakra-dialog__footer': { py: '2' },
+                  '& > .chakra-dialog__body': { flex: 'none', overflow: 'visible' },
+                },
+              }}
               rounded={{ base: 'none', sm: 'xl' }}
               pointerEvents="auto"
               _motionReduce={{ animation: 'none' }}
             >
-              <Dialog.Header flexDirection="column" gap="2" px={{ base: '4', md: '8' }} pt={{ base: '5', md: '7' }} pb={{ base: '4', md: '5' }}>
-                <Dialog.Title textStyle={{ base: 'xl', md: '2xl' }}>{title}</Dialog.Title>
-                {showConversationTitle && (
+              <Dialog.Header
+                flexDirection="column"
+                gap="2"
+                px={{ base: '4', md: '8' }}
+                pt={showSettings ? '1.5' : { base: '5', md: '7' }}
+                pb={showSettings ? '1.5' : { base: '4', md: '5' }}
+                borderBottomWidth={showSettings ? '1px' : '0'}
+              >
+                <Flex align="center" gap="2">
+                  {showSettings && (
+                    <SettingsBackButton onClick={() => setSettingsHeight(undefined)} />
+                  )}
+                  <Dialog.Title flex="1" textStyle={showSettings ? 'sm' : { base: 'xl', md: '2xl' }} fontWeight="semibold">
+                    {showSettings ? i18n.t('settings.title') : title}
+                  </Dialog.Title>
+                  {showSettings ? (
+                    <IconButton variant="ghost" size="sm" css={{ '& svg': { boxSize: '5' } }} me="-2" aria-label={i18n.t('settings.close')} onClick={() => setOpen(false)}>
+                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                      </svg>
+                    </IconButton>
+                  ) : (
+                    <SettingsButton disabled={busy} onClick={() => {
+                      setSettingsHeight(dialogContent.current?.getBoundingClientRect().height)
+                    }} />
+                  )}
+                </Flex>
+                {!showSettings && showConversationTitle && (
                   <Text textStyle="sm" color="fg.muted" lineClamp={2} overflowWrap="anywhere">{conversationTitle}</Text>
                 )}
               </Dialog.Header>
+              {showSettings && (
+                <Dialog.Body minH="0" display="flex" p="0" css={{ '--settings-gutter': { base: '1rem', md: '2rem' } }}>
+                  <Settings {...settings} />
+                </Dialog.Body>
+              )}
               <Dialog.Body
+                display={showSettings ? 'none' : 'block'}
                 minH="0"
                 px={{ base: '4', md: '8' }}
                 pt="0"
@@ -294,7 +349,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
                 )}
               </Dialog.Body>
               <Dialog.Footer
-                display="grid"
+                display={showSettings ? 'none' : 'grid'}
                 gridTemplateColumns="minmax(0, 1fr) auto auto"
                 alignItems="center"
                 columnGap="2"
@@ -305,6 +360,19 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
                 borderTopWidth="1px"
                 borderColor="border"
               >
+                {hasCustomText(settings.values) && (
+                  <Checkbox.Root gridColumn="1 / -1" size="sm" checked={skip} onCheckedChange={({ checked }) => setSkip(checked === true)}>
+                    <Checkbox.HiddenInput />
+                    <Checkbox.Control />
+                    <Checkbox.Label>{i18n.t('settings.skip')}</Checkbox.Label>
+                  </Checkbox.Root>
+                )}
+                {(settings.status === 'loadError' || settings.status === 'error') && (
+                  <Flex gridColumn="1 / -1" gap="2" align="center" role="alert" color="fg.error">
+                    {i18n.t(`settings.${settings.status}`)}
+                    <Button size="xs" onClick={settings.retry}>{i18n.t('settings.retry')}</Button>
+                  </Flex>
+                )}
                 <Text role="status" gridColumn="1 / -1" color="fg.muted" fontSize="sm" srOnly={feedback !== 'copied'}>
                   {feedback === 'copied' ? i18n.t('aiModeContinue.copied') : ''}
                 </Text>
@@ -340,7 +408,7 @@ export function ContinueDialog({ main, showEntry = true }: { main: HTMLElement; 
                 </Button>
               <Menu.Root positioning={{ placement: 'top-end', strategy: 'fixed', gutter: 8, hideWhenDetached: true }}>
                   <Menu.Trigger asChild>
-                    <Button gridColumn="3" disabled={busy || selection.size === 0} loading={busy}>
+                    <Button gridColumn="3" disabled={busy || settings.status === 'loading' || selection.size === 0} loading={busy}>
                     {i18n.t('aiModeContinue.continueIn')}
                       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

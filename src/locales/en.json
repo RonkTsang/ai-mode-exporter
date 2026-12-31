@@ -46,5 +46,30 @@
     "title": "AI Mode conversation",
     "savePdf": "Print / Save as PDF",
     "unavailable": "This PDF preview is unavailable. Export the conversation again."
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back",
+    "close": "Close",
+    "section": "Custom text",
+    "description": "Add text before or after the selected conversation.",
+    "before": "Before conversation",
+    "after": "After conversation",
+    "beforePlaceholder": "Example: Read the conversation below and continue where we left off.",
+    "afterPlaceholder": "Example: Summarize the key decisions and list the next steps.",
+    "applyTo": "Export actions",
+    "scope": "These actions include both the before and after text when enabled.",
+    "transfer": "Continue in Gemini or ChatGPT",
+    "markdown": "Markdown download",
+    "copy": "Copy to clipboard",
+    "pdf": "PDF",
+    "error": "Couldn’t save changes. Try again.",
+    "loadError": "Couldn’t load settings.",
+    "retry": "Retry",
+    "reset": "Restore defaults",
+    "confirmReset": "Clear custom text and restore defaults?",
+    "confirm": "Clear and reset",
+    "empty": "Select at least one action to include custom text.",
+    "skip": "Skip custom text for this export session"
   }
 }

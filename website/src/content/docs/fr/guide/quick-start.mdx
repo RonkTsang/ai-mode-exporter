@@ -8,7 +8,7 @@ import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 AI Mode Exporter vous permet de faire trois choses dans le mode IA de Google : **poursuivre** les questions et réponses de votre choix dans Gemini ou ChatGPT, les **enregistrer ou copier** au format Markdown ou PDF, et **lancer une nouvelle recherche AI Mode** depuis n’importe quel onglet via la barre d’outils Chrome.
 
 :::note[Avant de commencer]
-- **Installez l’extension** dans Chrome sur ordinateur si ce n’est pas encore fait : [Installez AI Mode Exporter depuis les sources](/fr/guide/install-and-troubleshoot/).
+- **Installez l’extension** dans Chrome sur ordinateur depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) (ou consultez le [guide d’installation](/fr/guide/install-and-troubleshoot/)).
 - **Connectez-vous à l’avance** à [Gemini](https://gemini.google.com/) ou [ChatGPT](https://chatgpt.com/) si vous prévoyez d’y poursuivre vos échanges.
 :::
 
@@ -73,12 +73,24 @@ Sur un onglet Google AI Mode dont la réponse est terminée, cliquez sur l’ic�
 
 ![Fenêtre contextuelle AI Mode Exporter dans Google AI Mode avec le bouton Continuer cette conversation](/images/toolbar-popup-continue.webp)
 
+## Personnaliser les exports avec les Paramètres
+
+Vous pouvez ajouter automatiquement du **Texte personnalisé** réutilisable — comme des prompts de reprise pour Gemini ou ChatGPT, un en-tête frontmatter Markdown pour Obsidian ou Notion ou des mentions d’avertissement pour vos PDF — avant ou après chaque conversation exportée. Ouvrez les **Paramètres** en haut à droite de la boîte de dialogue de la conversation ou de la fenêtre contextuelle de la barre d’outils Chrome, choisissez quelles **Actions d’exportation** incluent votre texte et ignorez-le pour un export ponctuel sans modifier vos paramètres enregistrés.
+
+![Panneau Paramètres d’AI Mode Exporter affichant les options Texte personnalisé et Actions d’exportation](/images/custom-text-settings.webp)
+
+<LinkCard
+  title="Ajouter du texte personnalisé aux exports Google AI Mode"
+  description="Découvrez les deux accès aux Paramètres, toutes les options de configuration, l’exclusion ponctuelle et des exemples prêts à l’emploi."
+  href="/fr/blog/add-custom-text-to-google-ai-mode-exports/"
+/>
+
 ## Étapes suivantes
 
 <CardGrid>
   <LinkCard
     title="Tutoriels pas à pas"
-    description="Guides détaillés pour Gemini, ChatGPT, Markdown, PDF et la recherche depuis Chrome."
+    description="Guides détaillés pour Gemini, ChatGPT, Markdown, PDF, la recherche depuis Chrome et les paramètres de texte personnalisé."
     href="/fr/blog/"
   />
   <LinkCard

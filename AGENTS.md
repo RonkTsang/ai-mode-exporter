@@ -54,4 +54,11 @@ The extension uses WXT, React, TypeScript, and Chakra UI v3. The
 - Tests use Vitest with happy-dom. Colocate tests with the code they cover.
 - Follow Conventional Commits. Use branches named `<type>/<description>`.
 
+## Release and GitHub Actions
+
+- `main` is the development branch and `release` is the extension release branch.
+  Follow the [release workflow guide](docs/agent_guides/release-workflow.md) for
+  regular `main` releases (`Prepare Release` → `Release` dry-run/publish →
+  `Sync Release to Main`), urgent hotfixes on `release`, and recovery steps.
+
 For website work, follow [website/AGENTS.md](website/AGENTS.md).

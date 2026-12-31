@@ -5,7 +5,7 @@ description: Crea un PDF de preguntas y respuestas seleccionadas del Modo IA de 
 
 La vista previa de PDF de AI Mode Exporter te permite guardar o imprimir preguntas y respuestas seleccionadas en un documento fácil de consultar.
 
-[Instala AI Mode Exporter en Chrome](/es/guide/install-and-troubleshoot/) si aún no lo has instalado.
+[Instala AI Mode Exporter desde Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) si aún no lo has instalado.
 
 ## Selecciona las preguntas y respuestas
 

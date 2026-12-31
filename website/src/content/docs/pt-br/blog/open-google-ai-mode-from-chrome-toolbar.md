@@ -9,7 +9,7 @@ O AI Mode Exporter adiciona uma caixa de pesquisa rápida à barra de ferramenta
 
 Por padrão, o Chrome oculta extensões recém-instaladas dentro do menu **Extensões**. Fixar o AI Mode Exporter mantém a ferramenta sempre a um clique de distância:
 
-1. [Instale o AI Mode Exporter no Chrome para computador](/pt-br/guide/install-and-troubleshoot/#instalar-a-partir-do-código-fonte) caso ainda não tenha feito isso.
+1. [Instale o AI Mode Exporter pela Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) caso ainda não tenha feito isso.
 2. Clique no ícone de **Extensões** do Chrome (a peça de quebra-cabeça) no canto superior direito da barra de ferramentas.
 3. Clique no ícone de alfinete ao lado de **AI Mode Exporter** para deixar o ícone visível na barra de ferramentas.
 

@@ -9,7 +9,7 @@ AI Mode Exporter 会在 Chrome 工具栏中添加一个快捷搜索框，让你�
 
 Chrome 默认会将新安装的扩展程序收进**扩展程序**菜单中。将 AI Mode Exporter 固定到工具栏后，只需一次点击即可打开：
 
-1. 如果尚未安装，请先[在桌面版 Chrome 中安装 AI Mode Exporter](/zh-cn/guide/install-and-troubleshoot/#从源代码安装)。
+1. 如果尚未安装，请先[从 Chrome 应用商店安装 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)。
 2. 点击工具栏右上角的 Chrome **扩展程序**图标（拼图形状）。
 3. 点击 **AI Mode Exporter** 旁的图钉图标，让它的图标常驻显示在工具栏上。
 

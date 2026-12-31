@@ -1,7 +1,13 @@
 ---
 title: インストールとトラブルシューティング
-description: AI Mode Exporter のソースからのインストール方法と、続行ボタンが表示されない場合や Gemini、ChatGPT の下書きが空の場合の対処法を紹介します。
+description: Chrome ウェブストアやソースからのインストール方法と、ボタンが表示されない・下書きが空になる場合の対処法。
 ---
+
+## Chrome ウェブストアからインストールする
+
+1. デスクトップ版 Chrome で [Chrome ウェブストアの AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) を開きます。
+2. **Chrome に追加**をクリックし、インストールを確定します。
+3. すでに開いている Google AI モードのタブがある場合は、再読み込みします。
 
 ## ソースからインストールする
 

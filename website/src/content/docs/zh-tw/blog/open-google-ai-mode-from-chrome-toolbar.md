@@ -9,7 +9,7 @@ AI Mode Exporter 會在 Chrome 工具列中加入一個快速搜尋框，讓你�
 
 Chrome 預設會將新安裝的擴充功能收納在**擴充功能**選單中。把 AI Mode Exporter 釘選起來後，點一下就能馬上使用：
 
-1. 如果尚未安裝，請先[在桌面版 Chrome 安裝 AI Mode Exporter](/zh-tw/guide/install-and-troubleshoot/#從原始碼安裝)。
+1. 如果尚未安裝，請先[從 Chrome 線上應用程式商店安裝 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)。
 2. 點選工具列右上角的 Chrome **擴充功能**圖示（拼圖圖案）。
 3. 點選 **AI Mode Exporter** 旁的圖釘圖示，讓它的圖示固定顯示在工具列上。
 

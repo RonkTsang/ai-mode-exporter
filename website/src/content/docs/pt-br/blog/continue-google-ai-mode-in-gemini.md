@@ -7,7 +7,7 @@ Com o AI Mode Exporter, você pode levar perguntas e respostas selecionadas de u
 
 ## Transfira perguntas e respostas selecionadas para o Gemini
 
-1. [Instale o AI Mode Exporter no Chrome](/pt-br/guide/install-and-troubleshoot/#instalar-a-partir-do-código-fonte), abra o [Modo IA do Google](https://www.google.com/search?udm=50) e aguarde o fim da resposta.
+1. [Instale o AI Mode Exporter pela Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), abra o [Modo IA do Google](https://www.google.com/search?udm=50) e aguarde o fim da resposta.
 2. Clique em **Continuar em…** acima do campo de entrada. Selecione as perguntas e respostas necessárias e escolha **Gemini** em **Continuar no**.
 3. Confira se um arquivo Markdown aparece anexado ao novo rascunho do Gemini. Digite uma pergunta complementar, por exemplo: “Use a comparação de rotas anexada para planejar uma viagem de trem de três dias”.
 4. Revise o rascunho e envie quando quiser.

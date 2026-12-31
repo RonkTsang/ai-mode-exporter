@@ -7,7 +7,7 @@ AI Mode Exporter vous permet de reprendre une sélection de questions et répons
 
 ## Transférer une sélection de questions et réponses vers Gemini
 
-1. [Installez AI Mode Exporter dans Chrome](/fr/guide/install-and-troubleshoot/), puis ouvrez [Google AI Mode](https://www.google.com/search?udm=50) et attendez la fin de la réponse.
+1. [Installez AI Mode Exporter depuis le Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), puis ouvrez [Google AI Mode](https://www.google.com/search?udm=50) et attendez la fin de la réponse.
 2. Cliquez sur **Continuer avec…** au-dessus du champ de saisie. Sélectionnez les questions et réponses dont Gemini aura besoin, puis choisissez **Gemini** dans le menu **Continuer dans**.
 3. Vérifiez qu’une pièce jointe Markdown apparaît dans le nouveau brouillon Gemini. Saisissez une question complémentaire, par exemple : « À partir de la comparaison des trajets jointe, prépare un voyage en train de trois jours. »
 4. Relisez le brouillon et envoyez-le lorsque vous êtes prêt.

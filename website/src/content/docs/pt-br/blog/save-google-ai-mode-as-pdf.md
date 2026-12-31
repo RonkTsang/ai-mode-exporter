@@ -5,7 +5,7 @@ description: Crie um PDF com perguntas e respostas selecionadas do Modo IA do Go
 
 A prévia de PDF do AI Mode Exporter permite salvar ou imprimir perguntas e respostas selecionadas em um documento fácil de consultar.
 
-[Instale o AI Mode Exporter no Chrome](/pt-br/guide/install-and-troubleshoot/) caso ainda não tenha feito isso.
+[Instale o AI Mode Exporter pela Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) caso ainda não tenha feito isso.
 
 ## Selecione as perguntas e respostas
 

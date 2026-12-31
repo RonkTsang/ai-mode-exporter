@@ -5,7 +5,7 @@ description: AI Mode Exporter を使って、Google AI モードで選択した�
 
 Google AI モードで選択した内容を Markdown で保存すると、後から読んだり編集したり、テキストエディターで再利用したりできます。
 
-まだの場合は、[Chrome に AI Mode Exporter をインストール](/ja/guide/install-and-troubleshoot/)してください。
+まだの場合は、[Chrome ウェブストアから AI Mode Exporter をインストール](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)してください。
 
 ## 質問と回答を選択する
 

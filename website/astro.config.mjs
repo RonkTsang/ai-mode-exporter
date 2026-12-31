@@ -89,6 +89,20 @@ export default defineConfig({
               translations: { 'zh-CN': '从 Chrome 工具栏提问', 'zh-TW': '從 Chrome 工具列提問', de: 'Über die Chrome-Symbolleiste fragen', es: 'Preguntar desde la barra de Chrome', fr: 'Poser une question depuis Chrome', ja: 'Chrome のツールバーから質問する', ko: 'Chrome 툴바에서 질문하기', 'pt-BR': 'Perguntar pela barra do Chrome' },
               slug: 'blog/open-google-ai-mode-from-chrome-toolbar',
             },
+            {
+              label: 'Add custom text to exports',
+              translations: {
+                'zh-CN': '为导出内容添加自定义文本',
+                'zh-TW': '為匯出內容新增自訂文字',
+                de: 'Eigenen Text hinzufügen',
+                es: 'Añadir texto personalizado',
+                fr: 'Ajouter du texte personnalisé',
+                ja: 'エクスポートにカスタムテキストを追加',
+                ko: '내보내기에 사용자 지정 텍스트 추가',
+                'pt-BR': 'Adicionar texto personalizado',
+              },
+              slug: 'blog/add-custom-text-to-google-ai-mode-exports',
+            },
           ],
         },
         {

@@ -1,7 +1,13 @@
 ---
 title: 安裝與疑難排解
-description: 從原始碼安裝 AI Mode Exporter，並排解繼續按鈕未顯示或 Gemini、ChatGPT 草稿空白的問題。
+description: 從 Chrome 線上應用程式商店或原始碼安裝 AI Mode Exporter，並排解按鈕未顯示或草稿空白的問題。
 ---
+
+## 從 Chrome 線上應用程式商店安裝
+
+1. 在桌面版 Chrome 中開啟 [Chrome 線上應用程式商店上的 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)。
+2. 點選**加到 Chrome**，然後確認安裝。
+3. 重新載入已開啟的 Google AI 模式分頁。
 
 ## 從原始碼安裝
 

@@ -7,7 +7,7 @@ AI Mode Exporter lleva las preguntas y respuestas que selecciones del Modo IA de
 
 ## Transfiere preguntas y respuestas seleccionadas a ChatGPT
 
-1. [Instala AI Mode Exporter en Chrome](/es/guide/install-and-troubleshoot/#instalar-desde-el-código-fuente), abre el [Modo IA de Google](https://www.google.com/search?udm=50) y espera a que termine la respuesta.
+1. [Instala AI Mode Exporter desde Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site), abre el [Modo IA de Google](https://www.google.com/search?udm=50) y espera a que termine la respuesta.
 2. Haz clic en **Continuar en…** encima del cuadro de entrada del Modo IA. Selecciona las preguntas y respuestas que quieras y elige **ChatGPT** en **Continuar en**.
 3. Espera a que el contexto importado aparezca en el nuevo borrador de ChatGPT. ChatGPT puede convertir una selección larga en un archivo de texto adjunto.
 4. Añade tu petición, por ejemplo: «Convierte esta comparación en una lista de comprobación e indica qué datos tengo que verificar». Revisa el borrador antes de enviarlo.

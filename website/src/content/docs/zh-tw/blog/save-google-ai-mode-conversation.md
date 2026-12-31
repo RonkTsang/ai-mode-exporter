@@ -5,7 +5,7 @@ description: 了解如何使用 AI Mode Exporter，將 Google AI 模式中選取
 
 AI Mode Exporter 可將 Google AI 模式對話中選取的問題與回答儲存到裝置。你可以下載 Markdown 檔案，或在列印預覽中另存為 PDF。
 
-如果尚未安裝，請先[在 Chrome 安裝 AI Mode Exporter](/zh-tw/guide/install-and-troubleshoot/)。
+如果尚未安裝，請先[從 Chrome 線上應用程式商店安裝 AI Mode Exporter](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)。
 
 ## 選取問題與回答
 

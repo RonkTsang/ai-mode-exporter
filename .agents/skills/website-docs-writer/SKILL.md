@@ -92,6 +92,7 @@ The site maintains 9 aligned locales: `en` (root), `zh-cn`, `zh-tw`, `ja`, `ko`,
 3. **Provide each subagent with clear constraints**:
    - Read the updated English file, each target locale's existing file (to preserve localized heading anchors such as `#从源代码安装`), and the corresponding `src/locales/<locale>.json` (for exact UI labels).
    - Preserve YAML frontmatter keys, heading hierarchy, Starlight callouts/MDX components, image paths/order, and `/<locale>/` prefixes on all internal links.
+   - When adding a new navigable page or changing a page title, also return the short sidebar label (derived directly from the translated page `title` and matching `src/locales/<locale>.json` terms) and any updated `blog/index.mdx` `<LinkCard>` copy—do **not** independently re-translate `website/astro.config.mjs` sidebar `translations` in the main flow.
 
 ## 7. Verification Checklist
 
@@ -101,5 +102,7 @@ After all 9 locale files are updated:
    - Every `/images/...` path exists in `website/public/images/` and matches the English image count and order.
    - All `:::note` / `:::tip` directives and MDX tags (`<Steps>`, `<CardGrid>`) are balanced.
    - Every internal link in a localized file (excluding `/images/...`) starts with `/<locale>/`.
-2. **Spot-read at least one translated file** (e.g., `zh-cn`) to confirm natural phrasing and accurate UI labels.
-3. **Build the website** with `pnpm build:website` (requires Node.js `>=22.23.4`) when the environment supports it.
+2. **Check terminology alignment across surfaces** for every locale:
+   - Compare `website/astro.config.mjs` sidebar `translations`, corresponding `src/locales/<locale>.json` UI keys, the page frontmatter `title`, and `blog/index.mdx` `<LinkCard title>` to prevent synonym drift (e.g., `Eigener Text` vs `Benutzerdefinierter Text`, `Añadir` vs `Agregar`, `新增` vs `加入`).
+3. **Spot-read at least one translated file** (e.g., `zh-cn`) to confirm natural phrasing and accurate UI labels.
+4. **Build the website** with `pnpm build:website` (requires Node.js `>=22.23.4`) when the environment supports it.

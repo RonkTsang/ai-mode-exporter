@@ -7,7 +7,7 @@ AI Mode Exporter를 사용하면 Google 검색 AI 모드에서 선택한 질문�
 
 ## 선택한 질문과 답변을 Gemini로 가져오기
 
-1. [Chrome에 AI Mode Exporter를 설치](/ko/guide/install-and-troubleshoot/#소스에서-설치)한 뒤 [Google AI 모드](https://www.google.com/search?udm=50)를 열고 답변이 완료될 때까지 기다립니다.
+1. [Chrome 웹 스토어에서 AI Mode Exporter를 설치](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site)한 뒤 [Google AI 모드](https://www.google.com/search?udm=50)를 열고 답변이 완료될 때까지 기다립니다.
 2. 입력창 위의 **계속하기…**를 클릭합니다. Gemini에 필요한 질문과 답변을 선택한 다음 **계속할 플랫폼**에서 **Gemini**를 선택합니다.
 3. 새 Gemini 초안에 Markdown 첨부 파일이 표시되는지 확인합니다. “첨부한 경로 비교를 바탕으로 3일 기차 여행 일정을 계획해 줘”처럼 후속 요청을 입력합니다.
 4. 초안을 확인하고 준비가 되면 전송합니다.

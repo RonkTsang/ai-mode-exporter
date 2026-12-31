@@ -5,7 +5,7 @@ description: Baixe perguntas e respostas selecionadas do Modo IA do Google como 
 
 Salve uma seleção do Modo IA do Google em Markdown para ler depois, editar ou usar em um editor de texto.
 
-[Instale o AI Mode Exporter no Chrome](/pt-br/guide/install-and-troubleshoot/) caso ainda não tenha feito isso.
+[Instale o AI Mode Exporter pela Chrome Web Store](https://chromewebstore.google.com/detail/ccjcanpbgedihclbbbelbbaeplnmmopg?utm_source=official_site) caso ainda não tenha feito isso.
 
 ## Selecione as perguntas e respostas
 
