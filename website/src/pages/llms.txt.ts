@@ -29,6 +29,7 @@ export const GET: APIRoute = async ({ site }) => {
     '- Continue selected Google AI Mode questions and answers in a new Gemini or ChatGPT draft (never auto-sent).',
     '- Save selected turns as Markdown (.md) or printable PDF, or copy them as Markdown to the clipboard.',
     '- Start a Google AI Mode search from any webpage using the Chrome toolbar popup, with multi-line prompt support.',
+    '- Automatically prepend or append reusable custom text (prompts, Markdown frontmatter, or disclaimers) to selected export actions, with a one-click per-session skip option.',
     '- Use the toolbar popup ("Continue this chat…") as a built-in backup if a Google page update hides the in-page button.',
     '',
     '## Getting started',

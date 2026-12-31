@@ -20,15 +20,16 @@ it('preserves Markdown indentation and ignores blank fields', () => {
   expect(customize(transcript, 'transfer', { ...configured, beforeEnabled: false })).toBe('# Example\n\nEnd\n')
 })
 
-it('accepts only correctly typed preferences and defaults to Markdown and transfer', () => {
-  expect(readSettings({ 'export.before': 'Hi', 'export.copy': 'true', 'export.after': 2 })).toEqual({ ...defaults, before: 'Hi' })
-  expect(defaults).toMatchObject({ copy: false, pdf: false, transfer: true, markdown: true })
+it('accepts only correctly typed preferences and defaults to all actions', () => {
+  expect(readSettings({ 'export.before': 'Hi', 'export.copy': 'false', 'export.after': 2 })).toEqual({ ...defaults, before: 'Hi' })
+  expect(readSettings({})).toMatchObject({ copy: true, pdf: true, transfer: true, markdown: true })
+  expect(readSettings({ 'export.copy': false, 'export.pdf': false })).toMatchObject({ copy: false, pdf: false })
 })
 
 it('offers the session override only when text applies to an action', () => {
   expect(hasCustomText(defaults)).toBe(false)
   expect(hasCustomText({ ...configured, before: ' ', after: '' })).toBe(false)
-  expect(hasCustomText({ ...configured, transfer: false, markdown: false })).toBe(false)
+  expect(hasCustomText({ ...configured, transfer: false, markdown: false, pdf: false, copy: false })).toBe(false)
   expect(hasCustomText({ ...configured, beforeEnabled: false })).toBe(true)
   expect(hasCustomText({ ...configured, afterEnabled: false })).toBe(true)
 })

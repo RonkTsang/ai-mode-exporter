@@ -37,3 +37,5 @@ __pycache__/
 
 # Dedicated Chromium login and private live regression baseline
 .ame-monitor/
+
+.record/

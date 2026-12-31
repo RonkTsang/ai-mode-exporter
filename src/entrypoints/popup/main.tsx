@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { Settings, SettingsButton } from '@/components/settings/Settings'
+import { useState, type ReactNode } from 'react'
+import { Settings, SettingsBackButton, SettingsButton } from '@/components/settings/Settings'
 import { useSettings } from '@/components/settings/useSettings'
-import { Button, Heading, HStack, Icon, Image, Link, Stack } from '@chakra-ui/react'
+import { Heading, HStack, Icon, Image, Link, Stack } from '@chakra-ui/react'
 import { createRoot } from 'react-dom/client'
 import { browser } from 'wxt/browser'
 import { i18n } from '#i18n'
@@ -17,24 +17,48 @@ const uiLanguage = browser.i18n.getUILanguage()
 const helpLabel = i18n.t('aiModeContinue.help')
 document.documentElement.lang = uiLanguage
 
-function Popup() {
-  const [showSettings, setShowSettings] = useState(false)
-  const settings = useSettings(showSettings)
+interface PopupShellProps {
+  title?: string
+  settingsOpen?: boolean
+  headerStart?: ReactNode
+  headerEnd?: ReactNode
+  settingsPanel?: ReactNode
+  onCloseSettings?: () => void
+}
 
+function PopupShell({
+  title = 'AI Mode Exporter',
+  settingsOpen = false,
+  headerStart,
+  headerEnd,
+  settingsPanel,
+  onCloseSettings,
+}: PopupShellProps) {
   return (
-    <Stack as="main" bg="bg" color="fg" w="22rem" gap="0" p="4" onKeyDown={event => {
-      if (showSettings && event.key === 'Escape') {
-        event.preventDefault()
-        setShowSettings(false)
-      }
-    }}>
-      <HStack mb="3" justify="space-between">
-        {showSettings && <Button variant="ghost" size="sm" autoFocus aria-label={i18n.t('settings.back')} onClick={() => setShowSettings(false)}>←</Button>}
-        <Heading as="h1" size="sm" flex="1">{showSettings ? i18n.t('settings.title') : 'AI Mode Exporter'}</Heading>
-        {!showSettings && <SettingsButton onClick={() => setShowSettings(true)} />}
+    <Stack
+      as="main"
+      bg="bg"
+      color="fg"
+      w="22rem"
+      maxH="600px"
+      gap="0"
+      pt="4"
+      pb={settingsOpen ? '0' : '4'}
+      css={{ '--settings-gutter': '1rem' }}
+      onKeyDown={event => {
+        if (settingsOpen && event.key === 'Escape') {
+          event.preventDefault()
+          onCloseSettings?.()
+        }
+      }}
+    >
+      <HStack px="4" mb={settingsOpen ? '0' : '3'} justify="space-between">
+        {headerStart}
+        <Heading as="h1" size="sm" flex="1">{title}</Heading>
+        {headerEnd}
       </HStack>
-      {showSettings && <Settings {...settings} />}
-      <Stack gap="0" display={showSettings ? 'none' : 'flex'}>
+      {settingsPanel}
+      <Stack px="4" gap="0" display={settingsOpen ? 'none' : 'flex'}>
         <AskAiModeForm />
         <ContinueCurrentAiMode />
         <HStack as="footer" gap="1" mt="6">
@@ -116,8 +140,24 @@ function Popup() {
   )
 }
 
+function ChromePopup() {
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const settings = useSettings(settingsOpen)
+
+  return (
+    <PopupShell
+      title={settingsOpen ? i18n.t('settings.title') : 'AI Mode Exporter'}
+      settingsOpen={settingsOpen}
+      headerStart={settingsOpen && <SettingsBackButton onClick={() => setSettingsOpen(false)} />}
+      headerEnd={!settingsOpen && <SettingsButton onClick={() => setSettingsOpen(true)} />}
+      settingsPanel={settingsOpen && <Settings {...settings} />}
+      onCloseSettings={() => setSettingsOpen(false)}
+    />
+  )
+}
+
 createRoot(document.getElementById('root')!).render(
   <Provider>
-    <Popup />
+    {import.meta.env.CHROME ? <ChromePopup /> : <PopupShell />}
   </Provider>,
 )

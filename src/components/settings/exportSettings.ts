@@ -8,8 +8,8 @@ export const defaults = {
   after: '',
   transfer: true,
   markdown: true,
-  copy: false,
-  pdf: false,
+  copy: true,
+  pdf: true,
 }
 export type ExportSettings = typeof defaults
 
