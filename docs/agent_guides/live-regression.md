@@ -1,6 +1,6 @@
 # AI Mode 桌面 Chrome 回归
 
-离线检查用于发现代码改动引入的问题。线上检查在专用 Chromium 配置中重新打开一条固定对话，发现 Google 页面变化。运行器只导航、展开预览、下载和打印，不主动提交问题，也不向 Gemini 或 ChatGPT 发送内容。普通搜索链接可能重新生成答案，基准应使用历史记录中可以稳定恢复的地址。
+离线检查用于发现代码改动引入的问题。线上检查在专用 Chromium 配置中重新打开固定对话以及 ChatGPT / Gemini 首页，发现 Google、ChatGPT 或 Gemini 页面改版。运行器只导航、展开预览、下载、打印、粘贴草稿或挂载附件，不主动提交或发送任何消息。普通搜索链接可能重新生成答案，基准应使用历史记录中可以稳定恢复的地址。
 
 ## 离线检查
 
@@ -17,6 +17,8 @@ Linux 缺少系统库时给 install 增加 --with-deps。已安装匹配的 Chro
 
 每个 [Fixture](../../e2e/fixtures/) 独立启动临时 Chromium 配置，拦截 Google 搜索地址并返回该目录的 page.html。expected.json 独立定义问答、图片和格式等预期。所有 HTTP 请求均在本地响应或拦截，页面脚本禁止执行。Continue in… 按钮、弹窗、下载和打印页均来自实际加载的 MV3 扩展。覆盖历史问题和新问题、顺序和数量、逐轮展开、普通图片、图库缩略图和原图、链接、表格及工具栏过滤。检查下载的 Markdown 正文和文件扩展名。检查打印页问答与图片、自动打印调用，再用 Chromium 渲染并验证 PDF 文件头。系统保存窗口已拦截，未验证人工保存或 PDF 视觉排版。
 
+此外，离线回归还会拦截 `https://chatgpt.com/` 和 `https://gemini.google.com/app` 导航请求，返回按适配器最小 DOM 契约构造的合成宿主页（保留 `script-src 'none'` CSP），验证从弹窗点击 **Continue in → ChatGPT / Gemini** 后真实 MV3 扩展的跨页链路（写入 `chrome.storage.local`、注入 `agent-draft.js`、派发纯文本 `paste` 或挂载 `.md` 文件并等待 tooltip 预览卡、清理 URL `#` hash 与临时存储记录、且不触发发送）。合成目标页只验证自身链路，不替代真实目标站改版监控。
+
 默认逐个运行全部 Fixture，有失败时仍继续其余场景，最后汇总并以非零状态退出。要复测单个目录，使用：
 
 ```sh
@@ -28,12 +30,44 @@ pnpm e2e --fixture split-turn
 
 ## 线上巡检
 
-1. 在受信任的本地检出中运行 `pnpm e2e setup`。在独立窗口登录专用账号，打开合成测试对话，复制地址并完全退出该浏览器（macOS 使用 ⌘Q）。setup 直接启动浏览器，登录时不连接 Playwright。登录可选，能稳定恢复对话即可。
+### 统一真机端到端入口（含核心步骤截图与 HTML 报告）
+
+在已登录 Google AI Mode、Gemini 和 ChatGPT 的本机直接运行：
+
+```sh
+pnpm e2e:live
+```
+
+该命令等同于 `node e2e/run.mjs live-all`，会在**同一次** Chromium 会话中走完完整核心路径（绝不点击发送）：
+
+1. 打开固定 AI Mode 对话，确认入口按钮可见并截图 `01-ai-mode-entry.png`
+2. 打开导出窗口，确认对话轮次与 `Continue in` 按钮可见并截图 `02-export-dialog.png`，随后继续验证逐轮预览、Markdown 下载与 PDF 打印页
+3. 通过弹窗点击 **Continue in → Gemini**，确认上传菜单、`.md` 附件 tooltip 卡片就绪、hash / storage 已清理，并等待卡片的上传 spinner（`mat-spinner` / `.gem-attachment-content.loading`）消失且文件名文本出现（最多 15s）后截图 `03-gemini-draft.png`
+4. 重新打开弹窗点击 **Continue in → ChatGPT**，确认草稿文本（或长文本附件 + 可发送状态）就绪且 hash / storage 已清理，截图 `04-chatgpt-draft.png`
+
+每次运行都会在 `.ame-monitor/runs/<时间戳>/` 下生成统一报告：
+
+- `report.json`：结构化结果、版本、`buildSha256`、耗时、各步骤状态及真实 DOM 诊断计数字段
+- `report.html`：自包含本地 HTML 报告，汇总每步状态并嵌入上述 4 张核心截图（异常或被拦截时也会尽量留存现场截图）
+- `.ame-monitor/latest-full.json`：指向最近一次统一报告的 JSON/HTML 路径
+
+### 分项运行与登录初始化
+
+1. 在受信任的本地检出中按需初始化专用登录配置（直接启动浏览器，登录时不连接 Playwright）：
+   - Google AI Mode：`pnpm e2e setup`（默认打开 `https://www.google.com/`）
+   - ChatGPT：`pnpm e2e setup chatgpt`
+   - Gemini：`pnpm e2e setup gemini`
+   - 两个目标站一起：`pnpm e2e setup targets`
+   - 全部三个站点：`pnpm e2e setup all`
+   在独立窗口登录专用账号，确认能看到对应页面（AI Mode 固定对话 / ChatGPT 首页输入框 / Gemini 首页输入框），然后完全退出该浏览器（macOS 使用 ⌘Q）。
 2. 将 [基准示例](../../e2e/baseline.example.json) 复制为 .ame-monitor/baseline.json。将 url 换成刚保存的完整地址。按页面原始顺序填写所有轮次。question 是完整问题，answer 是同时出现在页面和 Markdown 中的连续纯文本片段，避免跨格式、换行或时间敏感内容。images 和 links 是本轮至少应导出的图片和普通链接数。至少一轮要有图片。table 为 true 时要求预览和 Markdown 都保留表格。不要用扩展输出自动覆盖预期。
-3. 用 `pnpm e2e live` 连续启动两次，确认重启后内容仍一致。线上默认打开有界面浏览器，需可用桌面会话。本机无头模式返回了普通搜索页，无法验证 AI Mode。仅在验证其他环境时尝试 AME_HEADED=0。固定对话不要继续追加问题。报告不验证登录邮箱，公开可见的内容也可能通过。
+3. 单独巡检命令：
+   - **仅 AI Mode（适合每小时 cron，不打开 Gemini/ChatGPT）**：`pnpm e2e live`（写入 `.ame-monitor/latest.json`）
+   - **仅 ChatGPT / Gemini 目标页（使用合成草稿，不依赖 AI Mode）**：`pnpm e2e live-targets`（或加 `--target chatgpt` / `--target gemini`，写入 `.ame-monitor/targets-latest.json`）
+   线上默认打开有界面浏览器，需可用桌面会话。本机无头模式返回了普通搜索页，无法验证 AI Mode。仅在验证其他环境时尝试 AME_HEADED=0。固定对话不要继续追加问题。报告不验证登录邮箱，公开可见的内容也可能通过。
 4. 正式巡检将 AME_EXTENSION_DIR 指向单独保存的已解压发布包，避免日常构建覆盖。默认使用 .output/chrome-mv3。运行器校验扩展后台版本与磁盘清单一致，并记录解压构建文件的 SHA-256 摘要以区分同版本的不同构建。版本相同无法证明商店分发的包与本地一致。请勿让未审查的 PR 代码接触该目录或已登录配置。
 
-.ame-monitor/ 已加入 Git 忽略，包含浏览器会话、私有地址及预期片段，不上传或共享。测试依赖外部网站时，浏览器仍会正常请求页面和图片资源。线上图片检查验证数量和导出 URL 格式，离线额外检查图片地址和打印图片解码。
+.ame-monitor/ 已加入 Git 忽略，包含浏览器会话、私有地址、预期片段及本地截图报告，不上传或共享。测试依赖外部网站时，浏览器仍会正常请求页面和图片资源。线上图片检查验证数量和导出 URL 格式，离线额外检查图片地址和打印图片解码。
 
 ## 已验证的固定对话
 
@@ -97,3 +131,4 @@ pnpm e2e --fixture .ame-monitor/failures/<事件目录>/after-dismiss
 | preview.question / answer / images / table | [问答配对](../../src/entrypoints/ai-mode-continue/dom.ts)、[图库](../../src/entrypoints/ai-mode-continue/answer/image-gallery.ts) 和对应轮次 |
 | markdown.download / turn | [导出菜单与下载](../../src/entrypoints/ai-mode-continue/ContinueDialog.tsx)、Markdown 序列化 |
 | pdf.open / content / render | [后台打印任务](../../src/entrypoints/background/aiModePrint.ts)、[打印页](../../src/entrypoints/ai-mode-print/main.tsx) |
+| target-chatgpt / target-gemini | [ChatGPT 导入](../../src/entrypoints/chatgpt-draft/importDraft.ts)、[Gemini 选择器](../../src/entrypoints/gemini-draft/dom.ts) 和报告中的 `diagnostics` 字段（`login-required` / `challenge` 属 `blocked`，其余为 `failed`） |
