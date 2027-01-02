@@ -9,6 +9,9 @@ export default defineConfig({
   // Use the public origin for the target environment when building for deployment.
   site: process.env.SITE_URL || 'https://ai-mode-exporter.ronktsang.com',
   trailingSlash: 'always',
+  prefetch: {
+    prefetchAll: true,
+  },
   vite: {
     resolve: {
       alias: { 'nanoid/non-secure': nanoidNonSecureCompat },
